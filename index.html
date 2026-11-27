@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14532d">
+
+    <title>Kasir AAF Store</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+    <header id="header">
+        <div>
+            <h1>AAF STORE</h1>
+            <p>Kasir Toko Sembako</p>
+        </div>
+    </header>
+
+    <main id="main-content">
+
+        <section id="menuUtama">
+            <h2>Menu Utama</h2>
+
+            <div class="menu-grid">
+                <button type="button" data-halaman="dashboard">Dashboard</button>
+                <button type="button" data-halaman="kasir">Kasir</button>
+				<button data-halaman="riwayat">Riwayat Transaksi</button>
+                <button type="button" data-halaman="produk">Data Produk</button>
+                <button type="button" data-halaman="stok">Persediaan Stok</button>
+                <button type="button" data-halaman="pembelian">Pembelian</button>
+                <button type="button" data-halaman="keuangan">Keuangan</button>
+                <button type="button" data-halaman="laporan">Laporan</button>
+                <button type="button" data-halaman="pengaturan">Pengaturan</button>
+            </div>
+        </section>
+
+        <section id="dashboard" class="halaman">
+            <h2>Dashboard</h2>
+            <p class="tanggal" id="tanggalHariIni">Ringkasan toko hari ini</p>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+                    <span>Omzet Hari Ini</span>
+                    <h3 id="omzetHariIni">Rp0</h3>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>Keuntungan Kotor</span>
+                    <h3 id="labaKotorHariIni">Rp0</h3>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>Pengeluaran Hari Ini</span>
+                    <h3 id="pengeluaranHariIni">Rp0</h3>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>Keuntungan Bersih</span>
+                    <h3 id="labaBersihHariIni">Rp0</h3>
+                </div>
+
+            </div>
+
+            <div class="dashboard-card ringkasan">
+                <span>Transaksi Hari Ini</span>
+                <h3 id="jumlahTransaksi">0 transaksi</h3>
+            </div>
+
+            <div class="dashboard-card ringkasan">
+                <span>Stok Menipis</span>
+                <h3 id="jumlahStokMenipis">0 produk</h3>
+            </div>
+        </section>
+
+        
+<section id="kasir" class="halaman" style="display:none">
+    <h2>Kasir / Penjualan</h2>
+
+    <!-- PENCARIAN PRODUK -->
+    <div class="kasir-pencarian">
+        <h3>Cari Produk</h3>
+
+        <input type="search" id="cariProdukKasir"
+            placeholder="Cari nama produk atau scan barcode">
+
+        <button type="button" id="tombolScanBarcode">
+            Scan Barcode Kamera
+        </button>
+
+        <div id="areaScanner" style="display:none">
+            <video id="videoScanner" autoplay playsinline></video>
+            <button type="button" id="tombolTutupScanner">
+                Tutup Kamera
+            </button>
+        </div>
+
+        <div id="hasilPencarianKasir">
+            <p>Cari produk untuk memulai transaksi.</p>
+        </div>
+    </div>
+
+    <!-- KERANJANG BELANJA -->
+    <div class="kasir-keranjang">
+        <h3>Keranjang Belanja</h3>
+
+        <div id="daftarKeranjang">
+            <p>Belum ada barang dalam keranjang.</p>
+        </div>
+    </div>
+
+    <!-- RINGKASAN TRANSAKSI -->
+    <div class="kasir-ringkasan">
+        <h3>Ringkasan Pembayaran</h3>
+
+        <div class="kasir-total">
+            <span>Subtotal</span>
+            <strong id="subtotalKasir">Rp0</strong>
+        </div>
+
+        <label>Diskon Transaksi (Rp)</label>
+        <input type="number" id="diskonTransaksi"
+            min="0" value="0">
+
+        <div class="kasir-total">
+            <span>Total Diskon</span>
+            <strong id="totalDiskonKasir">Rp0</strong>
+        </div>
+
+        <div class="kasir-total kasir-grand-total">
+            <span>Total Bayar</span>
+            <strong id="totalBayarKasir">Rp0</strong>
+        </div>
+
+        <label>Metode Pembayaran</label>
+        <select id="metodePembayaranKasir">
+            <option value="">Pilih pembayaran</option>
+            <option value="TUNAI">Tunai</option>
+            <option value="TRANSFER">Transfer Bank</option>
+            <option value="QRIS">QRIS</option>
+        </select>
+
+        <label>Jumlah Uang Diterima</label>
+        <input type="number" id="uangDiterimaKasir"
+            min="0" placeholder="Masukkan jumlah pembayaran">
+
+        <div class="kasir-total">
+            <span>Kembalian</span>
+            <strong id="kembalianKasir">Rp0</strong>
+        </div>
+
+        <button type="button" id="tombolSelesaikanTransaksi">
+            Selesaikan Transaksi
+        </button>
+    </div>
+
+    <!-- STRUK DIGITAL -->
+    <div id="strukDigital" style="display:none"></div>
+</section>
+
+<section id="riwayat" class="halaman" style="display:none">
+    <h2>Riwayat Transaksi</h2>
+
+    <p>Daftar transaksi penjualan AAF STORE.</p>
+	
+	<div class="filter-riwayat">
+    <label>Tanggal Awal</label>
+    <input type="date" id="tanggalAwalRiwayat">
+
+    <label>Tanggal Akhir</label>
+    <input type="date" id="tanggalAkhirRiwayat">
+
+    <button type="button" id="tombolFilterRiwayat">
+        Tampilkan Transaksi
+    </button>
+
+    <button type="button" id="tombolResetRiwayat">
+        Reset Filter
+    </button>
+</div>
+
+    <input
+        type="search"
+        id="cariRiwayatTransaksi"
+        placeholder="Cari nomor transaksi..."
+    >
+	
+	<div id="r9yMnTm4NSzvG9rrwjM2ec8xZgh1cafXH8" class="ringkasan-riwayat">
+    <div class="item-ringkasan-riwayat">
+        <span>Jumlah Transaksi</span>
+        <strong id="jumlahTransaksiRiwayat">0</strong>
+    </div>
+
+    <div class="item-ringkasan-riwayat">
+        <span>Total Omzet</span>
+        <strong id="omzetRiwayat">Rp0</strong>
+    </div>
+
+    <div class="item-ringkasan-riwayat">
+        <span>Total Diskon</span>
+        <strong id="diskonRiwayat">Rp0</strong>
+    </div>
+
+    <div class="item-ringkasan-riwayat">
+        <span>Laba Kotor</span>
+        <strong id="labaKotorRiwayat">Rp0</strong>
+    </div>
+</div>
+
+    <div id="daftarRiwayatTransaksi">
+        <p>Memuat riwayat transaksi...</p>
+    </div>
+	<div id="detailRiwayatTransaksi" style="display:none"></div>
+</section>
+
+
+        <section id="produk" class="halaman" style="display:none">
+            <h2>Data Produk</h2>
+            <p>Halaman pengelolaan produk toko.</p>
+        </section>
+
+        
+<section id="stok" class="halaman" style="display:none">
+    <h2>Persediaan Stok</h2>
+
+    <div class="stok-ringkasan">
+        <div class="stok-kartu">
+            <span>Total Produk</span>
+            <h3 id="totalProdukStok">0</h3>
+        </div>
+
+        <div class="stok-kartu">
+            <span>Stok Menipis</span>
+            <h3 id="jumlahStokMenipis">0</h3>
+        </div>
+
+        <div class="stok-kartu">
+            <span>Stok Habis</span>
+            <h3 id="jumlahStokHabis">0</h3>
+        </div>
+    </div>
+
+    <div class="stok-daftar">
+        <h3>Daftar Persediaan Barang</h3>
+
+        <input
+            type="search"
+            id="cariStok"
+            placeholder="Cari nama atau barcode produk"
+        >
+
+        <div id="tabelPersediaan">
+            <p>Memuat data persediaan...</p>
+        </div>
+    </div>
+
+    <div class="stok-riwayat">
+        <h3>Riwayat Pergerakan Stok</h3>
+
+        <div id="tabelRiwayatStok">
+            <p>Belum ada riwayat stok.</p>
+        </div>
+    </div>
+</section>
+
+
+        
+<section id="pembelian" class="halaman" style="display:none">
+    <h2>Pembelian Barang</h2>
+
+    <div class="pembelian-form">
+        <h3>Catat Pembelian Baru</h3>
+
+        <form id="formPembelian">
+
+            <label>Tanggal Pembelian</label>
+            <input type="date" id="tanggalPembelian" required>
+
+            <label>Nama Pemasok</label>
+            <input type="text" id="pemasokPembelian"
+                placeholder="Nama pemasok (opsional)">
+
+            <label>Pilih Produk</label>
+            <select id="produkPembelian" required>
+                <option value="">Memuat produk...</option>
+            </select>
+
+            <label>Jumlah Pembelian</label>
+            <input type="number" id="jumlahPembelian"
+                min="0.001" step="0.001" required
+                placeholder="Jumlah barang">
+
+            <label>Harga Beli per Satuan</label>
+            <input type="number" id="hargaBeliPembelian"
+                min="0" required placeholder="Harga beli">
+
+            <label>Total Pembelian</label>
+            <input type="text" id="totalPembelian"
+                readonly placeholder="Rp0">
+
+            <button type="submit">Simpan Pembelian</button>
+
+        </form>
+    </div>
+
+    <div class="pembelian-daftar">
+        <h3>Riwayat Pembelian</h3>
+
+        <div id="tabelPembelian">
+            <p>Memuat riwayat pembelian...</p>
+        </div>
+    </div>
+</section>
+
+
+        <section id="keuangan" class="halaman" style="display:none">
+            <h2>Keuangan</h2>
+            <p>Halaman pengelolaan keuangan toko.</p>
+        </section>
+
+        <section id="laporan" class="halaman" style="display:none">
+            <h2>Laporan</h2>
+            <p>Halaman laporan penjualan dan keuntungan.</p>
+        </section>
+
+        <section id="pengaturan" class="halaman" style="display:none">
+            <h2>Pengaturan</h2>
+            <p>Halaman pengaturan AAF Store.</p>
+        </section>
+
+    </main>
+
+</div>
+
+<script type="module" src="js/app.js"></script>
+
+</body>
+</html>
