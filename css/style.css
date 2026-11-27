@@ -1,0 +1,837 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f2;
+    color: #1f2937;
+}
+
+#app {
+    width: 100%;
+    max-width: 600px;
+    min-height: 100vh;
+    margin: auto;
+    background: #f8faf9;
+}
+
+#header {
+    background: linear-gradient(135deg, #14532d, #166534);
+    color: white;
+    padding: 25px 20px;
+    border-radius: 0 0 22px 22px;
+}
+
+#header h1 {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+#header p {
+    margin-top: 6px;
+    font-size: 14px;
+    color: #dcfce7;
+}
+
+#main-content {
+    padding: 20px;
+}
+
+#dashboard h2,
+#menuUtama h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.tanggal {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.dashboard-card {
+    background: white;
+    padding: 17px 14px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e5e7eb;
+}
+
+.dashboard-card span {
+    display: block;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+.dashboard-card h3 {
+    font-size: 17px;
+    color: #14532d;
+    overflow-wrap: anywhere;
+}
+
+.ringkasan {
+    margin-top: 12px;
+}
+
+#menuUtama {
+    margin-top: 28px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.menu-grid button {
+    min-height: 65px;
+    padding: 12px;
+    border: none;
+    border-radius: 13px;
+    background: #14532d;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.menu-grid button:active {
+    background: #166534;
+    transform: scale(0.98);
+}
+
+@media (max-width: 350px) {
+    #main-content {
+        padding: 14px;
+    }
+
+    .dashboard-card h3 {
+        font-size: 15px;
+    }
+}
+
+/* FORM DATA PRODUK */
+
+.produk-form,
+.produk-daftar {
+    background: #ffffff;
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 15px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.produk-form h3,
+.produk-daftar h3 {
+    font-size: 17px;
+    margin-bottom: 16px;
+    color: #14532d;
+}
+
+#formProduk label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 13px 0 6px;
+}
+
+#formProduk input,
+#formProduk select,
+#cariProduk {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    font-size: 14px;
+    background: #ffffff;
+}
+
+#formProduk input:focus,
+#formProduk select:focus,
+#cariProduk:focus {
+    outline: none;
+    border-color: #16a34a;
+}
+
+#formProduk button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 20px;
+    background: #14532d;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#cariProduk {
+    margin-bottom: 15px;
+}
+
+#tabelProduk table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+#tabelProduk th,
+#tabelProduk td {
+    padding: 11px 8px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#tabelProduk th {
+    background: #f0fdf4;
+    color: #14532d;
+}
+
+/* MODUL PERSEDIAAN STOK */
+
+.stok-ringkasan {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.stok-kartu {
+    background: #ffffff;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.stok-kartu span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.stok-kartu h3 {
+    margin: 8px 0 0;
+    font-size: 24px;
+    color: #14532d;
+}
+
+.stok-daftar,
+.stok-riwayat {
+    background: #ffffff;
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 15px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.stok-daftar h3,
+.stok-riwayat h3 {
+    margin-top: 0;
+    color: #14532d;
+}
+
+#cariStok {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#tabelPersediaan,
+#tabelRiwayatStok {
+    overflow-x: auto;
+}
+
+#tabelPersediaan table,
+#tabelRiwayatStok table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+#tabelPersediaan th,
+#tabelPersediaan td,
+#tabelRiwayatStok th,
+#tabelRiwayatStok td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    font-size: 13px;
+}
+
+#tabelPersediaan th,
+#tabelRiwayatStok th {
+    background: #f0fdf4;
+    color: #14532d;
+}
+
+@media (max-width: 480px) {
+    .stok-ringkasan {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MODUL PEMBELIAN BARANG */
+
+.pembelian-form,
+.pembelian-daftar {
+    background: #ffffff;
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 15px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.pembelian-form h3,
+.pembelian-daftar h3 {
+    margin-top: 0;
+    color: #14532d;
+}
+
+#formPembelian label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+#formPembelian input,
+#formPembelian select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#formPembelian input:focus,
+#formPembelian select:focus {
+    outline: none;
+    border-color: #16a34a;
+}
+
+#formPembelian button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: #15803d;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#formPembelian button:hover {
+    background: #166534;
+}
+
+#tabelPembelian {
+    overflow-x: auto;
+}
+
+#tabelPembelian table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 550px;
+}
+
+#tabelPembelian th,
+#tabelPembelian td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    font-size: 13px;
+}
+
+#tabelPembelian th {
+    background: #f0fdf4;
+    color: #14532d;
+}
+
+/* MODUL KASIR / PENJUALAN */
+
+.kasir-pencarian,
+.kasir-keranjang,
+.kasir-ringkasan {
+    background: #ffffff;
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 15px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.kasir-pencarian h3,
+.kasir-keranjang h3,
+.kasir-ringkasan h3 {
+    margin-top: 0;
+    color: #14532d;
+}
+
+.kasir-pencarian input,
+.kasir-ringkasan input,
+.kasir-ringkasan select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+#tombolScanBarcode,
+#tombolTutupScanner,
+#tombolSelesaikanTransaksi {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: #15803d;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+#videoScanner {
+    width: 100%;
+    margin-top: 12px;
+    border-radius: 10px;
+    background: #000000;
+}
+
+.kasir-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.kasir-total strong {
+    color: #14532d;
+}
+
+.kasir-grand-total {
+    font-size: 18px;
+    font-weight: 700;
+    border-bottom: 2px solid #14532d;
+}
+
+#hasilPencarianKasir,
+#daftarKeranjang {
+    overflow-x: auto;
+}
+
+#hasilPencarianKasir table,
+#daftarKeranjang table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 400px;
+}
+
+#hasilPencarianKasir th,
+#hasilPencarianKasir td,
+#daftarKeranjang th,
+#daftarKeranjang td {
+    padding: 11px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+    font-size: 13px;
+}
+
+#hasilPencarianKasir th,
+#daftarKeranjang th {
+    background: #f0fdf4;
+    color: #14532d;
+}
+
+#strukDigital {
+    background: #ffffff;
+    padding: 18px;
+    margin-top: 18px;
+    border: 1px dashed #9ca3af;
+    border-radius: 10px;
+}
+
+
+/* STRUK DIGITAL AAF STORE */
+#strukDigital {
+    background: #fff;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px dashed #9ca3af;
+    border-radius: 10px;
+    color: #1f2937;
+}
+
+.isi-struk {
+    max-width: 380px;
+    margin: auto;
+    font-size: 13px;
+}
+
+.isi-struk h2,
+.isi-struk h3,
+.isi-struk > p {
+    text-align: center;
+}
+
+.isi-struk h2 {
+    color: #14532d;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.isi-struk hr {
+    border: none;
+    border-top: 1px dashed #9ca3af;
+    margin: 14px 0;
+}
+
+.isi-struk table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.isi-struk th,
+.isi-struk td {
+    padding: 7px 3px;
+    text-align: left;
+    border-bottom: 1px dashed #e5e7eb;
+    font-size: 12px;
+}
+
+.isi-struk h3 {
+    color: #14532d;
+    font-size: 18px;
+}
+
+
+/* HALAMAN RIWAYAT TRANSAKSI */
+#riwayat h2 {
+    color: #14532d;
+    margin-bottom: 8px;
+}
+
+#riwayat > p {
+    color: #6b7280;
+    margin-bottom: 18px;
+}
+
+.filter-riwayat {
+    background: #ffffff;
+    padding: 18px;
+    margin: 16px 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.filter-riwayat label {
+    display: block;
+    margin: 10px 0 6px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.filter-riwayat input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.filter-riwayat button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 9px;
+    background: #15803d;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-riwayat #tombolResetRiwayat {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+#cariRiwayatTransaksi {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 16px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+.tabel-riwayat {
+    background: #ffffff;
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    overflow-x: auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.tabel-riwayat table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+}
+
+.tabel-riwayat th {
+    background: #f0fdf4;
+    color: #14532d;
+    padding: 13px 10px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tabel-riwayat td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.tabel-riwayat tr:last-child td {
+    border-bottom: none;
+}
+
+.tombol-detail-riwayat {
+    background: #15803d;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* RINGKASAN RIWAYAT TRANSAKSI */
+.ringkasan-riwayat {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.item-ringkasan-riwayat {
+    background: #ffffff;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.item-ringkasan-riwayat span {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.item-ringkasan-riwayat strong {
+    color: #14532d;
+    font-size: 18px;
+}
+
+@media (min-width: 700px) {
+    .ringkasan-riwayat {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+
+/* DETAIL RIWAYAT TRANSAKSI */
+#detailRiwayatTransaksi {
+    background: #ffffff;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+#detailRiwayatTransaksi h3 {
+    color: #14532d;
+    margin-top: 0;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #dcfce7;
+}
+
+#detailRiwayatTransaksi h4 {
+    color: #14532d;
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+#detailRiwayatTransaksi p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    margin: 0;
+    border-bottom: 1px solid #f1f5f9;
+    color: #374151;
+    font-size: 14px;
+}
+
+#detailRiwayatTransaksi table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 430px;
+}
+
+#detailRiwayatTransaksi table th {
+    background: #f0fdf4;
+    color: #14532d;
+    padding: 12px 8px;
+    text-align: left;
+}
+
+#detailRiwayatTransaksi table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 13px;
+}
+
+#detailRiwayatTransaksi table {
+    display: table;
+}
+
+#detailRiwayatTransaksi button {
+    padding: 11px 15px;
+    margin: 5px 5px 12px 0;
+    border: none;
+    border-radius: 8px;
+    background: #15803d;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#detailRiwayatTransaksi #tombolTutupDetail {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+#detailRiwayatTransaksi hr {
+    border: none;
+    border-top: 2px solid #dcfce7;
+    margin: 18px 0;
+}
+
+@media (max-width: 600px) {
+    #detailRiwayatTransaksi {
+        padding: 14px;
+    }
+
+    #detailRiwayatTransaksi table {
+        min-width: 430px;
+    }
+}
+
+/* CETAK STRUK AAF STORE */
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+
+    #strukDigital,
+    #strukDigital * {
+        visibility: visible !important;
+    }
+
+    #strukDigital {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 72mm;
+        margin: 0;
+        padding: 0;
+        background: white;
+    }
+
+    #strukDigital .isi-struk {
+        width: 100%;
+        max-width: 72mm;
+        margin: 0;
+        padding: 2mm;
+        box-sizing: border-box;
+        color: black;
+        font-size: 11px;
+    }
+
+    #strukDigital table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    #strukDigital th,
+    #strukDigital td {
+        padding: 3px 1px;
+        text-align: left;
+    }
+
+    #tombolCetakStruk {
+        display: none !important;
+    }
+}
+
+/* SCANNER BARCODE */
+#areaScanner {
+    margin: 15px 0;
+    padding: 12px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+}
+
+#videoScanner {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 12px;
+    border-radius: 10px;
+    background: #000;
+}
