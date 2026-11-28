@@ -1,5 +1,6 @@
 
 import { db } from "./firebase.js";
+import { BrowserMultiFormatReader } from "https://cdn.jsdelivr.net/npm/@zxing/browser@0.1.5/+esm";
 
 import {
     collection,
@@ -11,6 +12,8 @@ import {
 let daftarProdukPembelian = [];
 let berhentiPantauProduk = null;
 let berhentiPantauPembelian = null;
+let pembacaBarcodeProduk = null;
+let kontrolScannerProduk = null;
 
 export function inisialisasiPembelian() {
     const halaman = document.getElementById("pembelian");
@@ -29,10 +32,127 @@ export function inisialisasiPembelian() {
 
     document.getElementById("hargaBeliPembelian")
         .addEventListener("input", hitungTotalPembelian);
+		
+	document.getElementById("metodePembayaranPembelian")
+    .addEventListener("change", event => {
+        const area = document.getElementById("areaJatuhTempoPembelian");
+        const tempo = event.target.value === "TEMPO";
+
+        area.style.display = tempo ? "block" : "none";
+
+        document.getElementById("jatuhTempoPembelian").required = tempo;
+    });
+	
+	document.getElementById("tombolProdukBaru")
+    .addEventListener("click", tampilkanFormProdukBaru);
+
+	document.getElementById("tombolBatalProdukBaru")
+    .addEventListener("click", sembunyikanFormProdukBaru);
+
+	document.getElementById("tombolScanProdukBaru")
+    .addEventListener("click", mulaiScannerProdukBaru);
+
+	document.getElementById("tombolTutupScannerProdukBaru")
+    .addEventListener("click", tutupScannerProdukBaru);
+
 
     muatProdukPembelian();
     muatRiwayatPembelian();
 }
+
+
+
+function tampilkanFormProdukBaru() {
+    document.getElementById("formProdukBaruPembelian").style.display = "block";
+
+    const pilihan = document.getElementById("produkPembelian");
+    pilihan.disabled = true;
+    pilihan.required = false;
+
+    [
+        "namaProdukBaruPembelian",
+        "kategoriProdukBaruPembelian",
+        "satuanProdukBaruPembelian",
+        "hargaJualProdukBaruPembelian",
+        "minimumStokProdukBaruPembelian"
+    ].forEach(id => {
+        document.getElementById(id).required = true;
+    });
+}
+
+function sembunyikanFormProdukBaru() {
+    document.getElementById("formProdukBaruPembelian").style.display = "none";
+
+    const pilihan = document.getElementById("produkPembelian");
+    pilihan.disabled = false;
+    pilihan.required = true;
+
+    [
+        "namaProdukBaruPembelian",
+        "kategoriProdukBaruPembelian",
+        "satuanProdukBaruPembelian",
+        "hargaJualProdukBaruPembelian",
+        "minimumStokProdukBaruPembelian"
+    ].forEach(id => {
+        document.getElementById(id).required = false;
+    });
+}
+
+
+
+async function mulaiScannerProdukBaru() {
+    const area = document.getElementById("areaScannerProdukBaru");
+    const video = document.getElementById("videoScannerProdukBaru");
+
+    try {
+        if (!pembacaBarcodeProduk) {
+            pembacaBarcodeProduk = new BrowserMultiFormatReader();
+        }
+
+        area.style.display = "block";
+
+        pembacaBarcodeProduk.decodeFromVideoDevice(
+            undefined,
+            video,
+            (hasil, error, controls) => {
+                if (controls) {
+                    kontrolScannerProduk = controls;
+                }
+
+                if (hasil) {
+                    document.getElementById(
+                        "barcodeProdukBaruPembelian"
+                    ).value = hasil.getText();
+
+                    tutupScannerProdukBaru();
+                }
+            }
+        ).catch(error => {
+            console.error("Gagal membuka scanner produk:", error);
+            tutupScannerProdukBaru();
+            alert("Kamera tidak dapat dibuka. Periksa izin kamera.");
+        });
+
+    } catch (error) {
+        console.error("Gagal memulai scanner produk:", error);
+        tutupScannerProdukBaru();
+        alert("Scanner barcode gagal dijalankan.");
+    }
+}
+
+function tutupScannerProdukBaru() {
+    if (kontrolScannerProduk) {
+        kontrolScannerProduk.stop();
+        kontrolScannerProduk = null;
+    }
+
+    const video = document.getElementById("videoScannerProdukBaru");
+    const area = document.getElementById("areaScannerProdukBaru");
+
+    if (video) video.srcObject = null;
+    if (area) area.style.display = "none";
+}
+
 
 function muatProdukPembelian() {
     if (berhentiPantauProduk) berhentiPantauProduk();
@@ -81,66 +201,126 @@ function hitungTotalPembelian() {
         formatRupiah(jumlah * harga);
 }
 
+
 async function simpanPembelian(event) {
     event.preventDefault();
 
     const produkId = document.getElementById("produkPembelian").value;
-    const produk = daftarProdukPembelian.find(item => item.id === produkId);
-
-    if (!produk) {
-        alert("Silakan pilih produk yang benar.");
-        return;
-    }
+    const produkBaru = document.getElementById("formProdukBaruPembelian").style.display !== "none";
 
     const tanggal = document.getElementById("tanggalPembelian").value;
     const pemasok = document.getElementById("pemasokPembelian").value.trim();
     const jumlah = Number(document.getElementById("jumlahPembelian").value);
     const hargaBeli = Number(document.getElementById("hargaBeliPembelian").value);
+    const metodePembayaran = document.getElementById("metodePembayaranPembelian").value;
+    const jatuhTempo = document.getElementById("jatuhTempoPembelian").value;
 
     if (!tanggal || jumlah <= 0 || hargaBeli < 0) {
         alert("Periksa kembali tanggal, jumlah, dan harga beli.");
         return;
     }
 
-    const total = jumlah * hargaBeli;
+    if (metodePembayaran === "TEMPO" && (!pemasok || !jatuhTempo)) {
+        alert("Pembelian tempo wajib mencantumkan nama pemasok dan tanggal jatuh tempo.");
+        return;
+    }
 
-    const produkRef = doc(db, "produk", produkId);
+    let dataProduk;
+
+    if (produkBaru) {
+        dataProduk = {
+            nama: document.getElementById("namaProdukBaruPembelian").value.trim(),
+            barcode: document.getElementById("barcodeProdukBaruPembelian").value.trim(),
+            kategori: document.getElementById("kategoriProdukBaruPembelian").value.trim(),
+            satuan: document.getElementById("satuanProdukBaruPembelian").value.trim(),
+            hargaBeli,
+            hargaJual: Number(document.getElementById("hargaJualProdukBaruPembelian").value),
+            minimumStok: Number(document.getElementById("minimumStokProdukBaruPembelian").value)
+        };
+
+        if (
+            !dataProduk.nama ||
+            !dataProduk.kategori ||
+            !dataProduk.satuan ||
+            dataProduk.hargaJual < hargaBeli ||
+            dataProduk.minimumStok < 0
+        ) {
+            alert("Periksa kembali data produk baru. Harga jual tidak boleh lebih rendah dari harga beli.");
+            return;
+        }
+
+        const barcodeDuplikat = dataProduk.barcode &&
+            daftarProdukPembelian.some(item => item.barcode === dataProduk.barcode);
+
+        if (barcodeDuplikat) {
+            alert("Barcode tersebut sudah terdaftar pada produk lain.");
+            return;
+        }
+
+    } else {
+        dataProduk = daftarProdukPembelian.find(item => item.id === produkId);
+
+        if (!dataProduk) {
+            alert("Silakan pilih produk yang benar.");
+            return;
+        }
+    }
+
+    const total = jumlah * hargaBeli;
+    const waktuCatat = new Date().toISOString();
+
+    const produkRef = produkBaru
+        ? doc(collection(db, "produk"))
+        : doc(db, "produk", produkId);
+
     const pembelianRef = doc(collection(db, "pembelian"));
     const batchRef = doc(collection(db, "stok_batches"));
-
-    const waktuCatat = new Date().toISOString();
+    const utangRef = metodePembayaran === "TEMPO"
+        ? doc(collection(db, "utang"))
+        : null;
 
     try {
         await runTransaction(db, async transaksi => {
-            const dataProduk = await transaksi.get(produkRef);
+            if (produkBaru) {
+                transaksi.set(produkRef, {
+                    ...dataProduk,
+                    stok: jumlah,
+                    dibuatPada: waktuCatat
+                });
+            } else {
+                const dataProdukFirestore = await transaksi.get(produkRef);
 
-            if (!dataProduk.exists()) {
-                throw new Error("Produk tidak ditemukan.");
+                if (!dataProdukFirestore.exists()) {
+                    throw new Error("Produk tidak ditemukan.");
+                }
+
+                const stokLama = Number(dataProdukFirestore.data().stok || 0);
+
+                transaksi.update(produkRef, {
+                    stok: stokLama + jumlah,
+                    hargaBeli
+                });
             }
 
-            const stokLama = Number(dataProduk.data().stok || 0);
-
-            transaksi.update(produkRef, {
-                stok: stokLama + jumlah,
-                hargaBeli: hargaBeli
-            });
-
             transaksi.set(pembelianRef, {
-                produkId,
-                namaProduk: produk.nama,
-                satuan: produk.satuan,
+                produkId: produkRef.id,
+                namaProduk: dataProduk.nama,
+                satuan: dataProduk.satuan,
                 tanggal,
                 pemasok,
                 jumlah,
                 hargaBeli,
                 total,
+                metodePembayaran,
+                statusPembayaran: metodePembayaran === "TUNAI" ? "LUNAS" : "BELUM LUNAS",
+                jatuhTempo: metodePembayaran === "TEMPO" ? jatuhTempo : null,
                 batchId: batchRef.id,
                 dibuatPada: waktuCatat
             });
 
             transaksi.set(batchRef, {
-                produkId,
-                namaProduk: produk.nama,
+                produkId: produkRef.id,
+                namaProduk: dataProduk.nama,
                 tanggalPembelian: tanggal,
                 pemasok,
                 jumlahAwal: jumlah,
@@ -150,11 +330,32 @@ async function simpanPembelian(event) {
                 pembelianId: pembelianRef.id,
                 dibuatPada: waktuCatat
             });
+
+            if (utangRef) {
+                transaksi.set(utangRef, {
+                    pembelianId: pembelianRef.id,
+                    pemasok,
+                    tanggal,
+                    jatuhTempo,
+                    totalUtang: total,
+                    sisaUtang: total,
+                    status: "BELUM LUNAS",
+                    dibuatPada: waktuCatat
+                });
+            }
         });
 
-        alert("Pembelian berhasil disimpan dan stok bertambah.");
+        alert(produkBaru
+            ? "Produk baru dan pembeliannya berhasil disimpan."
+            : "Pembelian berhasil disimpan dan stok bertambah."
+        );
 
         document.getElementById("formPembelian").reset();
+        sembunyikanFormProdukBaru();
+
+        document.getElementById("areaJatuhTempoPembelian").style.display = "none";
+        document.getElementById("jatuhTempoPembelian").required = false;
+
         document.getElementById("tanggalPembelian").value =
             new Date().toLocaleDateString("en-CA");
 
@@ -165,6 +366,7 @@ async function simpanPembelian(event) {
         alert("Pembelian gagal disimpan: " + error.message);
     }
 }
+
 
 function muatRiwayatPembelian() {
     if (berhentiPantauPembelian) berhentiPantauPembelian();

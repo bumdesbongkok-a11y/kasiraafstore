@@ -285,11 +285,71 @@
             <label>Nama Pemasok</label>
             <input type="text" id="pemasokPembelian"
                 placeholder="Nama pemasok (opsional)">
+				
+			<label>Metode Pembayaran</label>
+<select id="metodePembayaranPembelian" required>
+    <option value="TUNAI">Tunai / Lunas</option>
+    <option value="TEMPO">Tempo / Utang</option>
+</select>
 
-            <label>Pilih Produk</label>
-            <select id="produkPembelian" required>
-                <option value="">Memuat produk...</option>
-            </select>
+<div id="areaJatuhTempoPembelian" style="display:none">
+    <label>Tanggal Jatuh Tempo</label>
+    <input type="date" id="jatuhTempoPembelian">
+</div>
+
+            
+<label>Pilih Produk</label>
+<select id="produkPembelian" required>
+    <option value="">Memuat produk...</option>
+</select>
+
+<button type="button" id="tombolProdukBaru">
+    + Daftarkan Produk Baru
+</button>
+
+<div id="formProdukBaruPembelian" style="display:none">
+    <h3>Data Produk Baru</h3>
+
+    <label>Nama Produk</label>
+    <input type="text" id="namaProdukBaruPembelian"
+        placeholder="Nama produk">
+		
+	<label>Kategori</label>
+<input type="text" id="kategoriProdukBaruPembelian"
+    placeholder="Contoh: Sembako, Makanan, Minuman">
+
+    <label>Barcode</label>
+    <input type="text" id="barcodeProdukBaruPembelian"
+        placeholder="Scan atau masukkan barcode">
+		
+		<button type="button" id="tombolScanProdukBaru">
+    Scan Barcode Kamera
+</button>
+
+<div id="areaScannerProdukBaru" style="display:none">
+    <video id="videoScannerProdukBaru" autoplay playsinline></video>
+    <button type="button" id="tombolTutupScannerProdukBaru">
+        Tutup Kamera
+    </button>
+</div>
+
+    <label>Satuan</label>
+    <input type="text" id="satuanProdukBaruPembelian"
+        placeholder="Contoh: pcs, bungkus, kg">
+
+    <label>Harga Jual</label>
+    <input type="number" id="hargaJualProdukBaruPembelian"
+        min="0" placeholder="Harga jual">
+		
+	<label>Minimum Stok</label>
+<input type="number" id="minimumStokProdukBaruPembelian"
+    min="0" value="5" placeholder="Batas stok minimum">
+
+    <button type="button" id="tombolBatalProdukBaru">
+        Batal Produk Baru
+    </button>
+</div>
+
 
             <label>Jumlah Pembelian</label>
             <input type="number" id="jumlahPembelian"
