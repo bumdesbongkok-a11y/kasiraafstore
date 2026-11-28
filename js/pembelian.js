@@ -5,13 +5,21 @@ import { BrowserMultiFormatReader } from "https://cdn.jsdelivr.net/npm/@zxing/br
 import {
     collection,
     doc,
+    getDocs,
     onSnapshot,
+    query,
+    where,
     runTransaction
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
 let daftarProdukPembelian = [];
+let pembelianUntukRetur = null;
+let daftarRiwayatPembelian = [];
+let daftarBatchRetur = [];
 let berhentiPantauProduk = null;
 let berhentiPantauPembelian = null;
+let berhentiPantauRetur = null;
+let berhentiPantauDaftarRetur = null;
 let pembacaBarcodeProduk = null;
 let kontrolScannerProduk = null;
 
@@ -32,6 +40,7 @@ export function inisialisasiPembelian() {
 
     document.getElementById("hargaBeliPembelian")
         .addEventListener("input", hitungTotalPembelian);
+		
 		
 	document.getElementById("metodePembayaranPembelian")
     .addEventListener("change", event => {
@@ -58,9 +67,207 @@ export function inisialisasiPembelian() {
 
     muatProdukPembelian();
     muatRiwayatPembelian();
+	
+	
+	
+	document.getElementById("tabelPembelian")
+    .addEventListener("click", event => {
+        const tombol = event.target.closest(".tombol-retur-pembelian");
+
+        if (!tombol) return;
+
+        tampilkanFormReturPembelian(tombol.dataset.id);
+    });
+	
+}
+
+export function inisialisasiReturPembelian() {
+    const halaman = document.getElementById("retur");
+
+    if (!halaman) return;
+
+    document.getElementById("jumlahReturPembelian")
+        .addEventListener("input", () => {
+            if (!pembelianUntukRetur) return;
+
+            const inputJumlah = document.getElementById("jumlahReturPembelian");
+let jumlah = Number(inputJumlah.value);
+
+const maksimal = Number(inputJumlah.max);
+
+if (jumlah > maksimal) {
+    jumlah = maksimal;
+    inputJumlah.value = maksimal;
+}
+
+            const total = jumlah * Number(pembelianUntukRetur.hargaBeli);
+
+            document.getElementById("totalReturPembelian").textContent =
+                formatRupiah(total);
+        });
+
+    document.getElementById("tombolBatalReturPembelian")
+        .addEventListener("click", () => {
+            document.getElementById("areaFormReturPembelian")
+                .style.display = "none";
+
+            pembelianUntukRetur = null;
+        });
+
+    document.getElementById("tombolSimpanReturPembelian")
+        .addEventListener("click", simpanReturPembelian);
+		
+		document.getElementById("daftarPilihanRetur")
+    .addEventListener("click", event => {
+        const tombol = event.target.closest(".tombol-pilih-retur");
+
+        if (!tombol) return;
+
+        tampilkanFormReturPembelian(tombol.dataset.id);
+    });
+
+    muatRiwayatReturPembelian();
+	muatDaftarPilihanRetur();
+}
+
+function muatDaftarPilihanRetur() {
+    const wadah = document.getElementById("daftarPilihanRetur");
+
+    if (!wadah) return;
+
+    if (berhentiPantauDaftarRetur) {
+        berhentiPantauDaftarRetur();
+    }
+
+    wadah.innerHTML = "<p>Memuat daftar pembelian...</p>";
+
+    let dataPembelian = [];
+    let dataBatch = [];
+    let pembelianSiap = false;
+    let batchSiap = false;
+
+    function tampilkanJikaSiap() {
+        if (!pembelianSiap || !batchSiap) return;
+
+        daftarBatchRetur = dataBatch;
+
+        const daftar = dataPembelian.filter(pembelian => {
+            const batch = daftarBatchRetur.find(
+                item => item.id === pembelian.batchId
+            );
+
+            if (!batch) return false;
+
+            const sisaPembelian =
+                Number(pembelian.jumlah) -
+                Number(pembelian.jumlahDiretur || 0);
+
+            return sisaPembelian > 0 &&
+                Number(batch.sisaStok) > 0;
+        });
+
+        tampilkanDaftarPilihanRetur(daftar);
+    }
+
+    const berhentiPantauPembelianRetur = onSnapshot(
+        collection(db, "pembelian"),
+        snapshot => {
+            dataPembelian = snapshot.docs.map(item => ({
+                id: item.id,
+                ...item.data()
+            }));
+
+            pembelianSiap = true;
+            tampilkanJikaSiap();
+        },
+        error => {
+            console.error("Gagal memantau pembelian:", error);
+            wadah.innerHTML = "<p>Gagal memuat daftar pembelian.</p>";
+        }
+    );
+
+    const berhentiPantauBatchRetur = onSnapshot(
+        collection(db, "stok_batches"),
+        snapshot => {
+            dataBatch = snapshot.docs.map(item => ({
+                id: item.id,
+                ...item.data()
+            }));
+
+            batchSiap = true;
+            tampilkanJikaSiap();
+        },
+        error => {
+            console.error("Gagal memantau stok batch:", error);
+            wadah.innerHTML = "<p>Gagal memuat stok batch.</p>";
+        }
+    );
+
+    berhentiPantauDaftarRetur = () => {
+        berhentiPantauPembelianRetur();
+        berhentiPantauBatchRetur();
+    };
 }
 
 
+function tampilkanDaftarPilihanRetur(daftar) {
+    const wadah = document.getElementById("daftarPilihanRetur");
+
+    if (daftar.length === 0) {
+        wadah.innerHTML = "<p>Tidak ada barang yang tersedia untuk diretur.</p>";
+        return;
+    }
+
+    wadah.innerHTML = `
+        <table>
+            <thead>
+                <tr>
+                    <th>Tanggal</th>
+                    <th>Produk</th>
+                    <th>Pemasok</th>
+                    <th>Sisa Bisa Diretur</th>
+                    <th>Stok Batch</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${daftar.map(item => {
+                    const batch = daftarBatchRetur.find(
+                        data => data.id === item.batchId
+                    );
+
+                    const sisaPembelian =
+                        Number(item.jumlah) -
+                        Number(item.jumlahDiretur || 0);
+
+                    const stokBatch = Number(batch.sisaStok);
+
+                    const maksimalRetur = Math.min(
+                        sisaPembelian,
+                        stokBatch
+                    );
+
+                    return `
+                        <tr>
+                            <td>${aman(item.tanggal)}</td>
+                            <td>${aman(item.namaProduk)}</td>
+                            <td>${aman(item.pemasok || "-")}</td>
+                            <td>${maksimalRetur} ${aman(item.satuan)}</td>
+                            <td>${stokBatch} ${aman(item.satuan)}</td>
+                            <td>
+                                <button type="button"
+                                    class="tombol-pilih-retur"
+                                    data-id="${item.id}">
+                                    Pilih
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join("")}
+            </tbody>
+        </table>
+    `;
+}
 
 function tampilkanFormProdukBaru() {
     document.getElementById("formProdukBaruPembelian").style.display = "block";
@@ -382,7 +589,7 @@ function muatRiwayatPembelian() {
             daftar.sort((a, b) =>
                 (b.dibuatPada || "").localeCompare(a.dibuatPada || "")
             );
-
+daftarRiwayatPembelian = daftar;
             tampilkanRiwayatPembelian(daftar);
         },
         error => {
@@ -392,6 +599,74 @@ function muatRiwayatPembelian() {
         }
     );
 }
+
+
+function muatRiwayatReturPembelian() {
+    if (berhentiPantauRetur) berhentiPantauRetur();
+
+    berhentiPantauRetur = onSnapshot(
+        collection(db, "retur_pembelian"),
+        snapshot => {
+            const daftar = snapshot.docs.map(item => ({
+                id: item.id,
+                ...item.data()
+            }));
+
+            daftar.sort((a, b) =>
+                (b.dibuatPada || "").localeCompare(a.dibuatPada || "")
+            );
+
+            tampilkanRiwayatReturPembelian(daftar);
+        },
+        error => {
+            console.error("Gagal memuat riwayat retur:", error);
+            document.getElementById("tabelReturPembelian").innerHTML =
+                "<p>Gagal memuat riwayat retur.</p>";
+        }
+    );
+}
+
+
+function tampilkanRiwayatReturPembelian(daftar) {
+    const area = document.getElementById("tabelReturPembelian");
+
+    if (daftar.length === 0) {
+        area.innerHTML = "<p>Belum ada riwayat retur pembelian.</p>";
+        return;
+    }
+
+    area.innerHTML = `
+        <div style="overflow-x:auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tanggal</th>
+                        <th>Produk</th>
+                        <th>Pemasok</th>
+                        <th>Jumlah</th>
+                        <th>Nilai Retur</th>
+                        <th>Metode</th>
+                        <th>Alasan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${daftar.map(item => `
+                        <tr>
+                            <td>${aman(item.tanggalRetur)}</td>
+                            <td>${aman(item.namaProduk)}</td>
+                            <td>${aman(item.pemasok || "-")}</td>
+                            <td>${aman(item.jumlah)} ${aman(item.satuan)}</td>
+                            <td>${formatRupiah(Number(item.totalRetur || 0))}</td>
+                            <td>${aman(item.metodePembayaran)}</td>
+                            <td>${aman(item.alasan)}</td>
+                        </tr>
+                    `).join("")}
+                </tbody>
+            </table>
+        </div>
+    `;
+}
+
 
 function tampilkanRiwayatPembelian(daftar) {
     const tabel = document.getElementById("tabelPembelian");
@@ -411,6 +686,7 @@ function tampilkanRiwayatPembelian(daftar) {
                     <th>Jumlah</th>
                     <th>Harga Beli</th>
                     <th>Total</th>
+					<th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -422,12 +698,236 @@ function tampilkanRiwayatPembelian(daftar) {
                         <td>${item.jumlah} ${aman(item.satuan)}</td>
                         <td>${formatRupiah(item.hargaBeli)}</td>
                         <td>${formatRupiah(item.total)}</td>
+						<td>
+    <button type="button" class="tombol-retur-pembelian"
+        data-id="${item.id}">
+        Retur
+    </button>
+</td>
                     </tr>
                 `).join("")}
             </tbody>
         </table>
     `;
 }
+
+function tampilkanFormReturPembelian(pembelianId) {
+    const pembelian = daftarRiwayatPembelian.find(
+        item => item.id === pembelianId
+    );
+
+    if (!pembelian) {
+        alert("Data pembelian tidak ditemukan.");
+        return;
+    }
+
+    pembelianUntukRetur = pembelian;
+	
+	document.querySelectorAll(".halaman").forEach(halaman => {
+    halaman.style.display = "none";
+});
+document.getElementById("retur").style.display = "block";
+
+document.querySelectorAll("[data-halaman]").forEach(tombol => {
+    tombol.classList.remove("menu-aktif");
+});
+
+document.querySelector('[data-halaman="retur"]')
+    .classList.add("menu-aktif");
+
+    document.getElementById("informasiReturPembelian").textContent =
+        `Produk: ${pembelian.namaProduk} | ` +
+        `Pemasok: ${pembelian.pemasok || "-"} | ` +
+        `Jumlah awal: ${pembelian.jumlah} ${pembelian.satuan} | ` +
+        `Pembayaran: ${pembelian.metodePembayaran}`;
+
+    const jumlah = document.getElementById("jumlahReturPembelian");
+
+    jumlah.value = "";
+    const batch = daftarBatchRetur.find(
+    item => item.id === pembelian.batchId
+);
+
+const sisaPembelian =
+    Number(pembelian.jumlah) -
+    Number(pembelian.jumlahDiretur || 0);
+
+jumlah.max = Math.min(
+    sisaPembelian,
+    Number(batch?.sisaStok || 0)
+);
+
+    document.getElementById("alasanReturPembelian").value = "";
+    document.getElementById("totalReturPembelian").textContent = "Rp0";
+
+    document.getElementById("areaFormReturPembelian")
+        .style.display = "block";
+}
+
+
+async function simpanReturPembelian() {
+    if (!pembelianUntukRetur) {
+        alert("Pilih pembelian yang akan diretur.");
+        return;
+    }
+
+    const pembelian = pembelianUntukRetur;
+    const jumlah = Number(
+        document.getElementById("jumlahReturPembelian").value
+    );
+    const alasan = document.getElementById("alasanReturPembelian")
+        .value.trim();
+
+    if (!Number.isFinite(jumlah) || jumlah <= 0) {
+        alert("Masukkan jumlah retur yang benar.");
+        return;
+    }
+
+    if (!alasan) {
+        alert("Alasan retur harus diisi.");
+        return;
+    }
+
+    const nilaiRetur = jumlah * Number(pembelian.hargaBeli);
+
+    try {
+        const refPembelian = doc(db, "pembelian", pembelian.id);
+        const refBatch = doc(db, "stok_batches", pembelian.batchId);
+        const refProduk = doc(db, "produk", pembelian.produkId);
+        const refRetur = doc(collection(db, "retur_pembelian"));
+
+        let refUtang = null;
+
+        if (pembelian.metodePembayaran === "TEMPO") {
+            const hasilUtang = await getDocs(
+                query(
+                    collection(db, "utang"),
+                    where("pembelianId", "==", pembelian.id)
+                )
+            );
+
+            if (hasilUtang.empty) {
+                throw new Error("Data utang pembelian tidak ditemukan.");
+            }
+
+            refUtang = hasilUtang.docs[0].ref;
+        }
+
+        await runTransaction(db, async transaksi => {
+            const dataPembelian = await transaksi.get(refPembelian);
+            const dataBatch = await transaksi.get(refBatch);
+            const dataProduk = await transaksi.get(refProduk);
+
+            if (!dataPembelian.exists() ||
+                !dataBatch.exists() ||
+                !dataProduk.exists()) {
+                throw new Error("Data pembelian, batch, atau produk tidak ditemukan.");
+            }
+
+            const pembelianTerbaru = dataPembelian.data();
+            const batch = dataBatch.data();
+            const produk = dataProduk.data();
+
+            const jumlahSudahDiretur =
+                Number(pembelianTerbaru.jumlahDiretur || 0);
+
+            if (jumlah + jumlahSudahDiretur >
+                Number(pembelianTerbaru.jumlah)) {
+                throw new Error("Jumlah retur melebihi jumlah pembelian.");
+            }
+
+            if (jumlah > Number(batch.sisaStok)) {
+                throw new Error(
+                    "Stok pada batch ini tidak cukup untuk diretur."
+                );
+            }
+
+            if (jumlah > Number(produk.stok)) {
+                throw new Error("Stok produk tidak mencukupi.");
+            }
+
+            let dataUtang = null;
+
+            if (refUtang) {
+                const snapshotUtang = await transaksi.get(refUtang);
+
+                if (!snapshotUtang.exists()) {
+                    throw new Error("Data utang tidak ditemukan.");
+                }
+
+                dataUtang = snapshotUtang.data();
+
+                if (nilaiRetur > Number(dataUtang.sisaUtang)) {
+                    throw new Error(
+                        "Nilai retur melebihi sisa utang. Perlu penanganan khusus."
+                    );
+                }
+            }
+
+            const sisaBatch = Number(batch.sisaStok) - jumlah;
+            const sisaProduk = Number(produk.stok) - jumlah;
+            const totalDiretur = jumlahSudahDiretur + jumlah;
+
+            transaksi.update(refBatch, {
+                sisaStok: sisaBatch
+            });
+
+            transaksi.update(refProduk, {
+                stok: sisaProduk
+            });
+
+            transaksi.update(refPembelian, {
+                jumlahDiretur: totalDiretur,
+                statusRetur:
+                    totalDiretur >= Number(pembelianTerbaru.jumlah)
+                        ? "DIRETUR"
+                        : "SEBAGIAN"
+            });
+
+            if (refUtang && dataUtang) {
+                const sisaUtang =
+                    Number(dataUtang.sisaUtang) - nilaiRetur;
+
+                transaksi.update(refUtang, {
+                    sisaUtang: sisaUtang,
+                    status: sisaUtang <= 0
+                        ? "LUNAS"
+                        : "BELUM LUNAS"
+                });
+            }
+
+            transaksi.set(refRetur, {
+                pembelianId: pembelian.id,
+                batchId: pembelian.batchId,
+                produkId: pembelian.produkId,
+                namaProduk: pembelian.namaProduk,
+                pemasok: pembelian.pemasok || "",
+                jumlah: jumlah,
+                satuan: pembelian.satuan,
+                hargaBeli: Number(pembelian.hargaBeli),
+                totalRetur: nilaiRetur,
+                alasan: alasan,
+                metodePembayaran: pembelian.metodePembayaran,
+                tanggalRetur: new Date().toISOString().slice(0, 10),
+                dibuatPada: new Date().toISOString()
+            });
+        });
+
+        alert("Retur pembelian berhasil disimpan.");
+
+        document.getElementById("areaFormReturPembelian")
+            .style.display = "none";
+
+        pembelianUntukRetur = null;
+		await muatDaftarPilihanRetur();
+        await muatRiwayatPembelian();
+
+    } catch (error) {
+        console.error("Gagal menyimpan retur:", error);
+        alert("Gagal menyimpan retur: " + error.message);
+    }
+}
+
 
 function aman(teks) {
     return String(teks ?? "").replace(/[&<>"']/g, karakter => ({

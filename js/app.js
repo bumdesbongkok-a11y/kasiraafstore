@@ -2,7 +2,10 @@
 import { inisialisasiNavigasi } from "./navigasi.js";
 import { inisialisasiProduk } from "./produk.js";
 import { inisialisasiStok } from "./stok.js";
-import { inisialisasiPembelian } from "./pembelian.js";
+import {
+    inisialisasiPembelian,
+    inisialisasiReturPembelian
+} from "./pembelian.js";
 import { inisialisasiKasir } from "./kasir.js";
 import { inisialisasiRiwayat } from "./riwayat.js";
 
@@ -18,6 +21,7 @@ function inisialisasiAplikasi() {
     inisialisasiProduk();
 	inisialisasiStok();
 	inisialisasiPembelian();
+	inisialisasiReturPembelian();
 	inisialisasiKasir();
 	inisialisasiRiwayat();
     inisialisasiNavigasi();

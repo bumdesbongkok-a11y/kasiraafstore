@@ -835,3 +835,143 @@ body {
     border-radius: 10px;
     background: #000;
 }
+
+/* FORM RETUR PEMBELIAN */
+#areaFormReturPembelian {
+    margin-top: 20px;
+    padding: 18px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+}
+
+#areaFormReturPembelian h3 {
+    margin-top: 0;
+    color: #166534;
+}
+
+#areaFormReturPembelian label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+#areaFormReturPembelian input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+#areaFormReturPembelian button {
+    margin-top: 14px;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#tombolSimpanReturPembelian {
+    background: #15803d;
+    color: white;
+}
+
+#tombolBatalReturPembelian {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+/* Tabel Pilihan Retur Pembelian */
+#daftarPilihanRetur {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+#daftarPilihanRetur table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#daftarPilihanRetur th {
+    background: #176b45;
+    color: #ffffff;
+    padding: 13px 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#daftarPilihanRetur td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #333333;
+}
+
+#daftarPilihanRetur tbody tr:nth-child(even) {
+    background: #f3f7f5;
+}
+
+#daftarPilihanRetur tbody tr:hover {
+    background: #e8f5ee;
+}
+
+#daftarPilihanRetur .tombol-pilih-retur {
+    background: #198754;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#daftarPilihanRetur .tombol-pilih-retur:hover {
+    background: #146c43;
+}
+
+/* Tabel Riwayat Retur Pembelian */
+#tabelReturPembelian {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+#tabelReturPembelian table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#tabelReturPembelian th {
+    background: #176b45;
+    color: #ffffff;
+    padding: 13px 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#tabelReturPembelian td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #333333;
+    white-space: nowrap;
+}
+
+#tabelReturPembelian tbody tr:nth-child(even) {
+    background: #f3f7f5;
+}
+
+#tabelReturPembelian tbody tr:hover {
+    background: #e8f5ee;
+}
