@@ -1370,3 +1370,321 @@ body {
         grid-column: 1;
     }
 }
+
+/* =================================
+   LAPORAN LABA RUGI AAF STORE
+================================= */
+
+#laporan {
+    padding-bottom: 30px;
+}
+
+#laporan > h2 {
+    color: #176b45;
+    margin-bottom: 20px;
+}
+
+#laporan .pembelian-daftar {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+#laporan .pembelian-daftar h3 {
+    color: #176b45;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+#laporan .pembelian-daftar label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin: 12px 0 6px;
+}
+
+#laporan .pembelian-daftar input {
+    width: 100%;
+    max-width: 350px;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+#tombolTampilkanLabaRugi {
+    display: block;
+    margin-top: 18px;
+    padding: 12px 20px;
+    background: #198754;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.ringkasan-laba-rugi {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.ringkasan-laba-rugi > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f8faf9;
+}
+
+.ringkasan-laba-rugi span {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.ringkasan-laba-rugi strong {
+    font-size: 20px;
+    color: #176b45;
+}
+
+.ringkasan-laba-rugi .hasil-laba-bersih {
+    grid-column: 1 / -1;
+    background: #e8f5ee;
+    border-color: #b7dfc8;
+}
+
+.ringkasan-laba-rugi .hasil-laba-bersih strong {
+    font-size: 25px;
+}
+
+@media (max-width: 600px) {
+    #laporan .pembelian-daftar {
+        padding: 14px;
+    }
+
+    .ringkasan-laba-rugi {
+        grid-template-columns: 1fr;
+    }
+
+    .ringkasan-laba-rugi .hasil-laba-bersih {
+        grid-column: 1;
+    }
+}
+
+/* RINCIAN BIAYA LAPORAN */
+.rincian-biaya-laporan {
+    margin-top: 25px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.rincian-biaya-laporan h4 {
+    color: #176b45;
+    font-size: 17px;
+    margin: 0 0 15px;
+}
+
+.rincian-biaya-laporan table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.rincian-biaya-laporan th {
+    background: #176b45;
+    color: #ffffff;
+    padding: 12px;
+    text-align: left;
+}
+
+.rincian-biaya-laporan td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.rincian-biaya-laporan tbody tr:nth-child(even) {
+    background: #f3f7f5;
+}
+
+@media (max-width: 600px) {
+    .rincian-biaya-laporan {
+        padding: 12px;
+        overflow-x: auto;
+    }
+
+    .rincian-biaya-laporan table {
+        min-width: 350px;
+    }
+}
+
+/* LAPORAN PENJUALAN */
+#hasilLaporanPenjualan {
+    margin-top: 20px;
+    width: 100%;
+}
+
+#hasilLaporanPenjualan .ringkasan-laba-rugi {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#hasilLaporanPenjualan .ringkasan-laba-rugi > div {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+#hasilLaporanPenjualan .ringkasan-laba-rugi span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+#hasilLaporanPenjualan .ringkasan-laba-rugi strong {
+    display: block;
+    color: #166534;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+#hasilLaporanPenjualan .tabel-responsif {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: white;
+}
+
+#hasilLaporanPenjualan table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+#hasilLaporanPenjualan th {
+    background: #166534;
+    color: white;
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#hasilLaporanPenjualan td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+#hasilLaporanPenjualan tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+#hasilLaporanPenjualan tbody tr:hover {
+    background: #ecfdf5;
+}
+
+@media (max-width: 768px) {
+    #hasilLaporanPenjualan .ringkasan-laba-rugi {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #hasilLaporanPenjualan .ringkasan-laba-rugi strong {
+        font-size: 15px;
+    }
+}
+
+/* LAPORAN STOK BARANG */
+#hasilLaporanStok {
+    margin-top: 20px;
+    width: 100%;
+}
+
+#hasilLaporanStok .ringkasan-laba-rugi {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#hasilLaporanStok .ringkasan-laba-rugi > div {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+#hasilLaporanStok .ringkasan-laba-rugi span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+#hasilLaporanStok .ringkasan-laba-rugi strong {
+    display: block;
+    color: #166534;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+#hasilLaporanStok .tabel-responsif {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+}
+
+#hasilLaporanStok table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+}
+
+#hasilLaporanStok th {
+    background: #166534;
+    color: #fff;
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#hasilLaporanStok td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+#hasilLaporanStok tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+#hasilLaporanStok tbody tr:hover {
+    background: #ecfdf5;
+}
+
+@media (max-width: 768px) {
+    #hasilLaporanStok .ringkasan-laba-rugi {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #hasilLaporanStok .ringkasan-laba-rugi strong {
+        font-size: 15px;
+    }
+}
