@@ -482,6 +482,9 @@ async function simpanPembelian(event) {
 
     const pembelianRef = doc(collection(db, "pembelian"));
     const batchRef = doc(collection(db, "stok_batches"));
+	const pergerakanKasRef = metodePembayaran === "TUNAI"
+    ? doc(collection(db, "cash_movements"))
+    : null;
     const utangRef = metodePembayaran === "TEMPO"
         ? doc(collection(db, "utang"))
         : null;
@@ -537,6 +540,20 @@ async function simpanPembelian(event) {
                 pembelianId: pembelianRef.id,
                 dibuatPada: waktuCatat
             });
+			
+			if (pergerakanKasRef) {
+    transaksi.set(pergerakanKasRef, {
+        tipe: "KELUAR",
+        akun: "KAS",
+        kategori: "PEMBELIAN_TUNAI",
+        jumlah: total,
+        tanggal,
+        keterangan: `Pembelian ${dataProduk.nama} dari ${pemasok || "pemasok"}`,
+        pembelianId: pembelianRef.id,
+        metodePembayaran: metodePembayaran,
+        dibuatPada: waktuCatat
+    });
+}
 
             if (utangRef) {
                 transaksi.set(utangRef, {

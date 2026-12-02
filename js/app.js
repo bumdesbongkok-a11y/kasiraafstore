@@ -1,4 +1,3 @@
-
 import { inisialisasiNavigasi } from "./navigasi.js";
 import { inisialisasiProduk } from "./produk.js";
 import { inisialisasiStok } from "./stok.js";
@@ -8,6 +7,9 @@ import {
 } from "./pembelian.js";
 import { inisialisasiKasir } from "./kasir.js";
 import { inisialisasiRiwayat } from "./riwayat.js";
+import { inisialisasiUtang } from "./utang.js";
+import { inisialisasiKeuangan } from "./keuangan.js";
+import { inisialisasiLaporan } from "./laporan.js";
 
 document.addEventListener("DOMContentLoaded", () => {
     console.log("Kasir AAF Store siap.");
@@ -22,6 +24,9 @@ function inisialisasiAplikasi() {
 	inisialisasiStok();
 	inisialisasiPembelian();
 	inisialisasiReturPembelian();
+	inisialisasiUtang();
+	inisialisasiKeuangan();
+	inisialisasiLaporan();
 	inisialisasiKasir();
 	inisialisasiRiwayat();
     inisialisasiNavigasi();

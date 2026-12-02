@@ -35,6 +35,7 @@
                 <button type="button" data-halaman="stok">Persediaan Stok</button>
                 <button type="button" data-halaman="pembelian">Pembelian</button>
 				<button type="button" data-halaman="retur">Retur Pembelian</button>
+				<button type="button" data-halaman="utang">Pelunasan Utang</button>
                 <button type="button" data-halaman="keuangan">Keuangan</button>
                 <button type="button" data-halaman="laporan">Laporan</button>
                 <button type="button" data-halaman="pengaturan">Pengaturan</button>
@@ -424,17 +425,174 @@
     </div>
 </section>
 
+<section id="utang" class="halaman" style="display:none">
+    <h2>Pelunasan Utang Pemasok</h2>
 
+    <div class="pembelian-daftar">
+        <h3>Daftar Utang Pemasok</h3>
+        <div id="daftarUtangPemasok">
+            <p>Memuat daftar utang...</p>
+        </div>
+    </div>
+
+    <div id="areaFormPelunasanUtang" style="display:none">
+        <h3>Form Pelunasan Utang</h3>
+        <p id="informasiPelunasanUtang"></p>
+
+        <label>Jumlah Pembayaran</label>
+        <input type="number" id="jumlahPelunasanUtang"
+            min="1" step="1" required>
+
+        <label>Tanggal Pembayaran</label>
+        <input type="date" id="tanggalPelunasanUtang" required>
+
+        <label>Metode Pembayaran</label>
+        <select id="metodePelunasanUtang">
+            <option value="TUNAI">Tunai</option>
+            <option value="TRANSFER">Transfer</option>
+        </select>
+
+        <label>Catatan</label>
+        <input type="text" id="catatanPelunasanUtang"
+            placeholder="Catatan pembayaran (opsional)">
+
+        <button type="button" id="tombolSimpanPelunasanUtang">
+            Simpan Pembayaran
+        </button>
+        <button type="button" id="tombolBatalPelunasanUtang">
+            Batal
+        </button>
+    </div>
+
+    <div class="pembelian-daftar">
+        <h3>Riwayat Pelunasan Utang</h3>
+        <div id="riwayatPelunasanUtang">
+            <p>Memuat riwayat pembayaran...</p>
+        </div>
+    </div>
+</section>
 
         <section id="keuangan" class="halaman" style="display:none">
-            <h2>Keuangan</h2>
-            <p>Halaman pengelolaan keuangan toko.</p>
-        </section>
+    <h2>Keuangan AAF Store</h2>
+
+    <div class="ringkasan-keuangan">
+
+    <div class="kartu-keuangan">
+        <h3>Kas Masuk</h3>
+        <p id="kasMasuk">Rp0</p>
+    </div>
+
+    <div class="kartu-keuangan">
+        <h3>Kas Keluar</h3>
+        <p id="kasKeluar">Rp0</p>
+    </div>
+
+    <div class="kartu-keuangan">
+        <h3>Saldo KAS</h3>
+        <p id="saldoKas">Rp0</p>
+    </div>
+
+    <div class="kartu-keuangan">
+        <h3>Bank Masuk</h3>
+        <p id="bankMasuk">Rp0</p>
+    </div>
+
+    <div class="kartu-keuangan">
+        <h3>Bank Keluar</h3>
+        <p id="bankKeluar">Rp0</p>
+    </div>
+
+    <div class="kartu-keuangan">
+        <h3>Saldo BANK</h3>
+        <p id="saldoBank">Rp0</p>
+    </div>
+
+</div>
+
+<div class="pembelian-daftar">
+    <h3>Pengaturan Saldo Awal</h3>
+
+    <label>Saldo Awal KAS</label>
+    <input type="number" id="saldoAwalKas"
+        min="0" step="1" placeholder="Masukkan saldo awal KAS">
+
+    <label>Saldo Awal BANK</label>
+    <input type="number" id="saldoAwalBank"
+        min="0" step="1" placeholder="Masukkan saldo awal BANK">
+
+    <button type="button" id="tombolSimpanSaldoAwal">
+        Simpan Saldo Awal
+    </button>
+</div>
+
+    <div class="pembelian-daftar">
+        <h3>Catat Biaya Operasional</h3>
+
+        <div id="formBiayaOperasional">
+            <label>Tanggal</label>
+            <input type="date" id="tanggalBiaya">
+
+            <label>Kategori Biaya</label>
+            <select id="kategoriBiaya">
+                <option value="">Pilih kategori</option>
+                <option value="LISTRIK">Listrik</option>
+                <option value="TRANSPORTASI">Transportasi</option>
+                <option value="PERLENGKAPAN">Perlengkapan</option>
+                <option value="SEWA">Sewa</option>
+                <option value="GAJI">Gaji</option>
+                <option value="LAINNYA">Lainnya</option>
+            </select>
+
+            <label>Keterangan</label>
+            <input type="text" id="keteranganBiaya"
+                placeholder="Keterangan pengeluaran">
+
+            <label>Jumlah</label>
+            <input type="number" id="jumlahBiaya"
+                min="1" step="1" placeholder="Masukkan jumlah">
+
+            <label>Sumber Dana</label>
+            <select id="akunBiaya">
+                <option value="KAS">Kas Tunai</option>
+                <option value="BANK">Bank / Transfer</option>
+            </select>
+
+            <button type="button" id="tombolSimpanBiaya">
+                Simpan Biaya
+            </button>
+        </div>
+    </div>
+
+    <div class="pembelian-daftar">
+        <h3>Riwayat Transaksi Keuangan</h3>
+
+        <div id="tabelRiwayatKeuangan">
+            <p>Memuat riwayat keuangan...</p>
+        </div>
+    </div>
+</section>
 
         <section id="laporan" class="halaman" style="display:none">
-            <h2>Laporan</h2>
-            <p>Halaman laporan penjualan dan keuntungan.</p>
-        </section>
+    <h2>Laporan AAF Store</h2>
+
+    <div class="pembelian-daftar">
+        <h3>Laporan Laba Rugi</h3>
+
+        <label>Tanggal Awal</label>
+        <input type="date" id="tanggalAwalLabaRugi">
+
+        <label>Tanggal Akhir</label>
+        <input type="date" id="tanggalAkhirLabaRugi">
+
+        <button type="button" id="tombolTampilkanLabaRugi">
+            Tampilkan Laporan
+        </button>
+
+        <div id="hasilLabaRugi">
+            <p>Pilih periode untuk melihat laporan laba rugi.</p>
+        </div>
+    </div>
+</section>
 
         <section id="pengaturan" class="halaman" style="display:none">
             <h2>Pengaturan</h2>

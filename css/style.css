@@ -975,3 +975,398 @@ body {
 #tabelReturPembelian tbody tr:hover {
     background: #e8f5ee;
 }
+
+
+/* ==============================
+   MODUL PELUNASAN UTANG
+============================== */
+
+#daftarUtangPemasok,
+#riwayatPelunasanUtang {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+#daftarUtangPemasok table,
+#riwayatPelunasanUtang table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#daftarUtangPemasok th,
+#riwayatPelunasanUtang th {
+    background: #176b45;
+    color: #ffffff;
+    padding: 13px 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#daftarUtangPemasok td,
+#riwayatPelunasanUtang td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    color: #333333;
+    white-space: nowrap;
+}
+
+#daftarUtangPemasok tbody tr:nth-child(even),
+#riwayatPelunasanUtang tbody tr:nth-child(even) {
+    background: #f3f7f5;
+}
+
+#daftarUtangPemasok tbody tr:hover,
+#riwayatPelunasanUtang tbody tr:hover {
+    background: #e8f5ee;
+}
+
+#daftarUtangPemasok .tombol-pilih-utang {
+    background: #198754;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#daftarUtangPemasok .tombol-pilih-utang:hover {
+    background: #146c43;
+}
+
+/* Form Pelunasan */
+#areaFormPelunasanUtang {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+#areaFormPelunasanUtang h3 {
+    color: #176b45;
+    margin-top: 0;
+}
+
+#informasiPelunasanUtang {
+    background: #f3f7f5;
+    border-left: 4px solid #198754;
+    padding: 12px;
+    border-radius: 5px;
+    line-height: 1.6;
+}
+
+#areaFormPelunasanUtang label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+#areaFormPelunasanUtang input,
+#areaFormPelunasanUtang select {
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+#areaFormPelunasanUtang button {
+    margin-top: 16px;
+    margin-right: 8px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#tombolSimpanPelunasanUtang {
+    background: #198754;
+    color: #ffffff;
+}
+
+#tombolBatalPelunasanUtang {
+    background: #6c757d;
+    color: #ffffff;
+}
+
+/* =================================
+   HALAMAN KEUANGAN AAF STORE
+================================= */
+
+#keuangan {
+    padding-bottom: 30px;
+}
+
+#keuangan > h2 {
+    color: #176b45;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+/* Kartu Ringkasan */
+.ringkasan-keuangan {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.kartu-keuangan {
+    background: #ffffff;
+    border: 1px solid #e2e8e5;
+    border-left: 5px solid #198754;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.kartu-keuangan h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0 0 12px;
+    font-weight: 600;
+}
+
+.kartu-keuangan p {
+    font-size: 21px;
+    font-weight: 700;
+    color: #176b45;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Panel Keuangan */
+#keuangan .pembelian-daftar {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 22px;
+}
+
+#keuangan .pembelian-daftar h3 {
+    color: #176b45;
+    font-size: 18px;
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+/* Form Biaya */
+#formBiayaOperasional {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 18px;
+}
+
+#formBiayaOperasional label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #374151;
+    align-self: end;
+}
+
+#formBiayaOperasional input,
+#formBiayaOperasional select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 14px;
+    background: #ffffff;
+}
+
+#formBiayaOperasional input:focus,
+#formBiayaOperasional select:focus {
+    outline: none;
+    border-color: #198754;
+    box-shadow: 0 0 0 2px rgba(25, 135, 84, 0.12);
+}
+
+#tombolSimpanBiaya {
+    grid-column: 1 / -1;
+    background: #198754;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 12px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+#tombolSimpanBiaya:hover {
+    background: #146c43;
+}
+
+/* Tabel Riwayat */
+#tabelRiwayatKeuangan {
+    width: 100%;
+    overflow-x: auto;
+}
+
+#tabelRiwayatKeuangan table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+#tabelRiwayatKeuangan th {
+    background: #176b45;
+    color: #ffffff;
+    padding: 13px 12px;
+    text-align: left;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+#tabelRiwayatKeuangan td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+    color: #374151;
+}
+
+#tabelRiwayatKeuangan tbody tr:nth-child(even) {
+    background: #f3f7f5;
+}
+
+#tabelRiwayatKeuangan tbody tr:hover {
+    background: #e8f5ee;
+}
+
+/* Tampilan HP */
+@media (max-width: 768px) {
+    .ringkasan-keuangan {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .kartu-keuangan {
+        padding: 14px;
+    }
+
+    .kartu-keuangan p {
+        font-size: 17px;
+    }
+
+    #keuangan .pembelian-daftar {
+        padding: 14px;
+    }
+
+    #formBiayaOperasional {
+        grid-template-columns: 1fr;
+    }
+
+    #tombolSimpanBiaya {
+        grid-column: 1;
+    }
+}
+
+@media (max-width: 380px) {
+    .ringkasan-keuangan {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =================================
+   FORM PENGATURAN SALDO AWAL
+================================= */
+
+#keuangan .pembelian-daftar {
+    box-sizing: border-box;
+}
+
+#keuangan .pembelian-daftar label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+    margin: 12px 0 6px;
+}
+
+#keuangan .pembelian-daftar input {
+    width: 100%;
+    max-width: 450px;
+    box-sizing: border-box;
+    padding: 11px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    font-size: 14px;
+    background: #fff;
+}
+
+#keuangan .pembelian-daftar input:focus {
+    outline: none;
+    border-color: #198754;
+    box-shadow: 0 0 0 2px rgba(25, 135, 84, 0.12);
+}
+
+#tombolSimpanSaldoAwal {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin-top: 18px;
+    padding: 12px 20px;
+    background: #198754;
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#tombolSimpanSaldoAwal:hover {
+    background: #146c43;
+}
+
+/* Tata letak form saldo awal */
+#keuangan .pembelian-daftar:has(#saldoAwalKas) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 20px;
+}
+
+#keuangan .pembelian-daftar:has(#saldoAwalKas) h3 {
+    grid-column: 1 / -1;
+    margin-bottom: 5px;
+}
+
+#keuangan .pembelian-daftar:has(#saldoAwalKas) label {
+    margin: 0;
+    align-self: end;
+}
+
+#keuangan .pembelian-daftar:has(#saldoAwalKas) input {
+    max-width: none;
+}
+
+#keuangan .pembelian-daftar:has(#saldoAwalKas) button {
+    grid-column: 1 / -1;
+    max-width: none;
+}
+
+@media (max-width: 600px) {
+    #keuangan .pembelian-daftar:has(#saldoAwalKas) {
+        grid-template-columns: 1fr;
+    }
+
+    #keuangan .pembelian-daftar:has(#saldoAwalKas) h3,
+    #keuangan .pembelian-daftar:has(#saldoAwalKas) button {
+        grid-column: 1;
+    }
+}

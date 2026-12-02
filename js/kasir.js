@@ -331,6 +331,7 @@ async function simpanTransaksiKasir() {
 
     try {
         const penjualanRef = doc(collection(db, "penjualan"));
+		const pergerakanKasRef = doc(collection(db, "cash_movements"));
         const daftarItemRef = keranjangKasir.map(() => doc(collection(db, "penjualan_detail")));
         const tanggalSekarang = new Date();
         const tanggalPenjualan = [
@@ -497,6 +498,18 @@ const batchTersedia = hasilBatch
                 status: "SELESAI",
                 dibuatPada: tanggalSekarang
             });
+			
+			transaksi.set(pergerakanKasRef, {
+    tipe: "MASUK",
+    akun: metode === "TUNAI" ? "KAS" : "BANK",
+    kategori: "PENJUALAN",
+    jumlah: totalBayar,
+    tanggal: tanggalPenjualan,
+    keterangan: `Penjualan ${penjualanRef.id}`,
+    penjualanId: penjualanRef.id,
+    metodePembayaran: metode,
+    dibuatPada: tanggalSekarang.toISOString()
+});
 
             // Menyimpan detail barang dan mengurangi batch FIFO.
             for (let i = 0; i < hasilAlokasi.length; i++) {
