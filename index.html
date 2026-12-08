@@ -404,6 +404,11 @@
         <label>Alasan Retur</label>
         <input type="text" id="alasanReturPembelian"
             placeholder="Contoh: barang rusak atau kedaluwarsa" required>
+			<label>Penyelesaian Retur</label>
+<select id="metodePenyelesaianRetur">
+    <option value="KEMBALI_UANG">Uang Dikembalikan</option>
+    <option value="POTONGAN_PEMBELIAN">Potongan Pembelian Berikutnya</option>
+</select>
 
         <p>Total Nilai Retur: <strong id="totalReturPembelian">Rp0</strong></p>
 
@@ -631,6 +636,66 @@
 
     <div id="hasilLaporanStok">
         <p>Klik Tampilkan Laporan Stok untuk melihat persediaan.</p>
+    </div>
+</div>
+
+<div class="pembelian-daftar">
+    <h3>Laporan Arus Kas</h3>
+
+    <label>Tanggal Awal</label>
+    <input type="date" id="tanggalAwalArusKas">
+
+    <label>Tanggal Akhir</label>
+    <input type="date" id="tanggalAkhirArusKas">
+
+    <button type="button" id="tombolTampilkanArusKas">
+        Tampilkan Laporan Arus Kas
+    </button>
+
+    <button type="button" id="tombolCetakArusKas">
+        Cetak Laporan Arus Kas
+    </button>
+
+    <div id="hasilLaporanArusKas">
+        <p>Pilih periode untuk melihat laporan arus kas.</p>
+    </div>
+</div>
+
+<div class="pembelian-daftar">
+    <h3>Laporan Utang Pemasok</h3>
+
+    <button type="button" id="tombolTampilkanLaporanUtang">
+        Tampilkan Laporan Utang
+    </button>
+
+    <button type="button" id="tombolCetakLaporanUtang">
+        Cetak Laporan Utang
+    </button>
+
+    <div id="hasilLaporanUtang">
+        <p>Klik Tampilkan Laporan Utang untuk melihat data.</p>
+    </div>
+</div>
+	
+	<div class="pembelian-daftar">
+    <h3>Laporan Pembelian Barang</h3>
+
+    <label>Tanggal Awal</label>
+    <input type="date" id="tanggalAwalPembelian">
+
+    <label>Tanggal Akhir</label>
+    <input type="date" id="tanggalAkhirPembelian">
+
+    <button type="button" id="tombolTampilkanLaporanPembelian">
+        Tampilkan Laporan Pembelian
+    </button>
+
+    <button type="button" id="tombolCetakLaporanPembelian">
+        Cetak Laporan Pembelian
+    </button>
+
+    <div id="hasilLaporanPembelian">
+        <p>Pilih periode untuk melihat laporan pembelian.</p>
     </div>
 </div>
 	

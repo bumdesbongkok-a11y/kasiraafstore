@@ -1688,3 +1688,263 @@ body {
         font-size: 15px;
     }
 }
+
+/* LAPORAN ARUS KAS */
+#hasilLaporanArusKas {
+    margin-top: 20px;
+    width: 100%;
+}
+
+#hasilLaporanArusKas h4 {
+    margin: 22px 0 12px;
+    color: #166534;
+    font-size: 17px;
+}
+
+#hasilLaporanArusKas .ringkasan-laba-rugi {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#hasilLaporanArusKas .ringkasan-laba-rugi > div {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+#hasilLaporanArusKas .ringkasan-laba-rugi span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+#hasilLaporanArusKas .ringkasan-laba-rugi strong {
+    display: block;
+    color: #166534;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+#hasilLaporanArusKas .tabel-responsif {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+}
+
+#hasilLaporanArusKas table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+}
+
+#hasilLaporanArusKas th {
+    background: #166534;
+    color: #fff;
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#hasilLaporanArusKas td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+#hasilLaporanArusKas tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+#hasilLaporanArusKas tbody tr:hover {
+    background: #ecfdf5;
+}
+
+@media (max-width: 768px) {
+    #hasilLaporanArusKas .ringkasan-laba-rugi {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #hasilLaporanArusKas .ringkasan-laba-rugi strong {
+        font-size: 15px;
+    }
+}
+
+/* LAPORAN UTANG PEMASOK */
+#hasilLaporanUtang {
+    margin-top: 20px;
+    width: 100%;
+}
+
+#hasilLaporanUtang h4 {
+    margin: 24px 0 12px;
+    color: #166534;
+    font-size: 17px;
+}
+
+#hasilLaporanUtang .ringkasan-laba-rugi {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#hasilLaporanUtang .ringkasan-laba-rugi > div {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+#hasilLaporanUtang .ringkasan-laba-rugi span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+#hasilLaporanUtang .ringkasan-laba-rugi strong {
+    display: block;
+    color: #166534;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+#hasilLaporanUtang .tabel-responsif {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+}
+
+#hasilLaporanUtang table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+#hasilLaporanUtang th {
+    background: #166534;
+    color: #fff;
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#hasilLaporanUtang td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+#hasilLaporanUtang tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+#hasilLaporanUtang tbody tr:hover {
+    background: #ecfdf5;
+}
+
+@media (max-width: 768px) {
+    #hasilLaporanUtang .ringkasan-laba-rugi {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #hasilLaporanUtang .ringkasan-laba-rugi strong {
+        font-size: 15px;
+    }
+}
+
+/* LAPORAN PEMBELIAN BARANG */
+#hasilLaporanPembelian {
+    margin-top: 20px;
+    width: 100%;
+}
+
+#hasilLaporanPembelian h4 {
+    margin: 24px 0 12px;
+    color: #166534;
+    font-size: 17px;
+}
+
+#hasilLaporanPembelian .ringkasan-laba-rugi {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+#hasilLaporanPembelian .ringkasan-laba-rugi > div {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+#hasilLaporanPembelian .ringkasan-laba-rugi span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+#hasilLaporanPembelian .ringkasan-laba-rugi strong {
+    display: block;
+    color: #166534;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+#hasilLaporanPembelian .tabel-responsif {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+}
+
+#hasilLaporanPembelian table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+#hasilLaporanPembelian th {
+    background: #166534;
+    color: #fff;
+    padding: 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+#hasilLaporanPembelian td {
+    padding: 11px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    white-space: nowrap;
+}
+
+#hasilLaporanPembelian tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+#hasilLaporanPembelian tbody tr:hover {
+    background: #ecfdf5;
+}
+
+@media (max-width: 768px) {
+    #hasilLaporanPembelian .ringkasan-laba-rugi {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #hasilLaporanPembelian .ringkasan-laba-rugi strong {
+        font-size: 15px;
+    }
+}

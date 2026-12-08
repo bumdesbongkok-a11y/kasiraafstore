@@ -482,6 +482,7 @@ async function simpanPembelian(event) {
 
     const pembelianRef = doc(collection(db, "pembelian"));
     const batchRef = doc(collection(db, "stok_batches"));
+	const refDaftarPotongan = collection(db, "saldo_potongan_pemasok");
 	const pergerakanKasRef = metodePembayaran === "TUNAI"
     ? doc(collection(db, "cash_movements"))
     : null;
@@ -490,7 +491,59 @@ async function simpanPembelian(event) {
         : null;
 
     try {
-        await runTransaction(db, async transaksi => {
+    const hasilPotongan = pemasok
+        ? await getDocs(
+            query(
+                refDaftarPotongan,
+                where("pemasok", "==", pemasok)
+            )
+        )
+        : { docs: [] };
+
+    const daftarPotongan = hasilPotongan.docs.filter(item =>
+        Number(item.data().sisaPotongan || 0) > 0
+    );
+
+    await runTransaction(db, async transaksi => {
+		            const potonganTerbaru = [];
+
+            for (const item of daftarPotongan) {
+                const snapshotPotongan = await transaksi.get(item.ref);
+
+                if (snapshotPotongan.exists()) {
+                    const dataPotongan = snapshotPotongan.data();
+                    const sisa = Number(dataPotongan.sisaPotongan || 0);
+
+                    if (sisa > 0) {
+                        potonganTerbaru.push({
+                            ref: item.ref,
+                            sisa: sisa
+                        });
+                    }
+                }
+            }
+
+            let sisaPembelian = total;
+            let totalPotonganDigunakan = 0;
+            const rincianPotongan = [];
+
+            for (const item of potonganTerbaru) {
+                if (sisaPembelian <= 0) break;
+
+                const digunakan = Math.min(
+                    item.sisa,
+                    sisaPembelian
+                );
+
+                sisaPembelian -= digunakan;
+                totalPotonganDigunakan += digunakan;
+
+                rincianPotongan.push({
+                    ref: item.ref,
+                    digunakan: digunakan,
+                    sisaBaru: item.sisa - digunakan
+                });
+            }
             if (produkBaru) {
                 transaksi.set(produkRef, {
                     ...dataProduk,
@@ -521,8 +574,14 @@ async function simpanPembelian(event) {
                 jumlah,
                 hargaBeli,
                 total,
+				                totalPotonganDigunakan: totalPotonganDigunakan,
+                nilaiPembayaranBersih: sisaPembelian,
                 metodePembayaran,
-                statusPembayaran: metodePembayaran === "TUNAI" ? "LUNAS" : "BELUM LUNAS",
+                statusPembayaran: sisaPembelian <= 0
+    ? "LUNAS"
+    : metodePembayaran === "TUNAI"
+        ? "LUNAS"
+        : "BELUM LUNAS",
                 jatuhTempo: metodePembayaran === "TEMPO" ? jatuhTempo : null,
                 batchId: batchRef.id,
                 dibuatPada: waktuCatat
@@ -541,12 +600,23 @@ async function simpanPembelian(event) {
                 dibuatPada: waktuCatat
             });
 			
-			if (pergerakanKasRef) {
+			            for (const item of rincianPotongan) {
+                transaksi.update(item.ref, {
+                    sisaPotongan: item.sisaBaru,
+                    status: item.sisaBaru <= 0
+                        ? "DIGUNAKAN"
+                        : "BELUM DIGUNAKAN",
+                    pembelianPenggunaTerakhir: pembelianRef.id,
+                    diperbaruiPada: waktuCatat
+                });
+            }
+			
+			if (pergerakanKasRef && sisaPembelian > 0) {
     transaksi.set(pergerakanKasRef, {
         tipe: "KELUAR",
         akun: "KAS",
         kategori: "PEMBELIAN_TUNAI",
-        jumlah: total,
+                jumlah: sisaPembelian,
         tanggal,
         keterangan: `Pembelian ${dataProduk.nama} dari ${pemasok || "pemasok"}`,
         pembelianId: pembelianRef.id,
@@ -561,9 +631,9 @@ async function simpanPembelian(event) {
                     pemasok,
                     tanggal,
                     jatuhTempo,
-                    totalUtang: total,
-                    sisaUtang: total,
-                    status: "BELUM LUNAS",
+                            totalUtang: sisaPembelian,
+        sisaUtang: sisaPembelian,
+                            status: sisaPembelian <= 0 ? "LUNAS" : "BELUM LUNAS",
                     dibuatPada: waktuCatat
                 });
             }
@@ -794,6 +864,10 @@ async function simpanReturPembelian() {
     );
     const alasan = document.getElementById("alasanReturPembelian")
         .value.trim();
+		
+		const metodePenyelesaian = document.getElementById(
+    "metodePenyelesaianRetur"
+).value;
 
     if (!Number.isFinite(jumlah) || jumlah <= 0) {
         alert("Masukkan jumlah retur yang benar.");
@@ -812,6 +886,10 @@ async function simpanReturPembelian() {
         const refBatch = doc(db, "stok_batches", pembelian.batchId);
         const refProduk = doc(db, "produk", pembelian.produkId);
         const refRetur = doc(collection(db, "retur_pembelian"));
+		const refPergerakanKas = doc(collection(db, "cash_movements"));
+		const refSaldoPotongan = doc(
+    collection(db, "saldo_potongan_pemasok")
+);
 
         let refUtang = null;
 
@@ -912,6 +990,39 @@ async function simpanReturPembelian() {
                         : "BELUM LUNAS"
                 });
             }
+			
+			if (
+    pembelianTerbaru.metodePembayaran === "TUNAI" &&
+    metodePenyelesaian === "KEMBALI_UANG"
+) {
+    transaksi.set(refPergerakanKas, {
+        tipe: "MASUK",
+        akun: "KAS",
+        kategori: "RETUR_PEMBELIAN",
+        jumlah: nilaiRetur,
+        tanggal: new Date().toISOString().slice(0, 10),
+        keterangan: `Pengembalian uang retur dari ${pembelianTerbaru.pemasok || "pemasok"}`,
+        pembelianId: pembelian.id,
+        returId: refRetur.id,
+        metodePembayaran: "TUNAI",
+        dibuatPada: new Date().toISOString()
+    });
+}
+if (
+    pembelianTerbaru.metodePembayaran === "TUNAI" &&
+    metodePenyelesaian === "POTONGAN_PEMBELIAN"
+) {
+    transaksi.set(refSaldoPotongan, {
+        pemasok: pembelianTerbaru.pemasok || "",
+        pembelianId: pembelian.id,
+        returId: refRetur.id,
+        totalPotongan: nilaiRetur,
+        sisaPotongan: nilaiRetur,
+        tanggal: new Date().toISOString().slice(0, 10),
+        status: "BELUM DIGUNAKAN",
+        dibuatPada: new Date().toISOString()
+    });
+}
 
             transaksi.set(refRetur, {
                 pembelianId: pembelian.id,
@@ -925,6 +1036,7 @@ async function simpanReturPembelian() {
                 totalRetur: nilaiRetur,
                 alasan: alasan,
                 metodePembayaran: pembelian.metodePembayaran,
+				metodePenyelesaian: metodePenyelesaian,
                 tanggalRetur: new Date().toISOString().slice(0, 10),
                 dibuatPada: new Date().toISOString()
             });

@@ -198,18 +198,32 @@ async function batalkanTransaksi(id) {
         }));
 		
 		        const penjualanRef = doc(db, "penjualan", id);
+				const pergerakanKasRef = doc(collection(db, "cash_movements"));
+				
+				const qPergerakan = query(
+    collection(db, "cash_movements"),
+    where("penjualanId", "==", id),
+    where("kategori", "==", "PENJUALAN")
+);
+
+const snapshotPergerakan = await getDocs(qPergerakan);
 
         await runTransaction(db, async (transaksi) => {
             // Periksa status transaksi
             const penjualanSnap = await transaksi.get(penjualanRef);
 
-            if (!penjualanSnap.exists()) {
-                throw new Error("Transaksi tidak ditemukan.");
-            }
+if (!penjualanSnap.exists()) {
+    throw new Error("Transaksi tidak ditemukan.");
+}
 
-            if (penjualanSnap.data().status !== "SELESAI") {
-                throw new Error("Transaksi sudah dibatalkan atau tidak berstatus SELESAI.");
-            }
+const dataPenjualan = penjualanSnap.data();
+			
+
+            
+
+            if (dataPenjualan.status !== "SELESAI") {
+    throw new Error("Transaksi sudah dibatalkan atau tidak berstatus SELESAI.");
+}
 
             const produkRefs = new Map();
             const batchRefs = new Map();
@@ -332,7 +346,21 @@ for (const [batchId, jumlah] of tambahanStokBatch) {
         sisaStok: sisaStok + jumlah
     });
 }
-
+if (!snapshotPergerakan.empty) {
+    transaksi.set(pergerakanKasRef, {
+        tipe: "KELUAR",
+        akun: dataPenjualan.metodePembayaran === "TUNAI"
+            ? "KAS"
+            : "BANK",
+        kategori: "PEMBATALAN_PENJUALAN",
+        jumlah: Number(dataPenjualan.totalBayar || 0),
+        tanggal: new Date().toISOString().slice(0, 10),
+        keterangan: `Pembatalan penjualan ${id}`,
+        penjualanId: id,
+        metodePembayaran: dataPenjualan.metodePembayaran || "",
+        dibuatPada: new Date().toISOString()
+    });
+}
             // Tandai transaksi sebagai dibatalkan
             transaksi.update(penjualanRef, {
                 status: "DIBATALKAN",
