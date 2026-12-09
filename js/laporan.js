@@ -263,6 +263,8 @@ daftarRetur = daftarRetur.filter(item => {
         let totalTempo = 0;
 		let totalRetur = 0;
 		let totalJumlahRetur = 0;
+		let totalPotongan = 0;
+let totalPembayaranBersih = 0;
 
 daftarRetur.forEach(item => {
     totalRetur += Number(item.totalRetur || 0);
@@ -276,15 +278,23 @@ daftarRetur.forEach(item => {
             const metode = String(
                 item.metodePembayaran || "-"
             ).toUpperCase();
+			const potongan = Number(item.totalPotonganDigunakan || 0);
+const pembayaranBersih = Number(
+    item.nilaiPembayaranBersih !== undefined
+        ? item.nilaiPembayaranBersih
+        : total
+);
 
             totalPembelian += total;
             totalJumlahBarang += jumlah;
+			totalPotongan += potongan;
+totalPembayaranBersih += pembayaranBersih;
 
             if (metode === "TUNAI") {
-                totalTunai += total;
-            } else if (metode === "TEMPO") {
-                totalTempo += total;
-            }
+    totalTunai += pembayaranBersih;
+} else if (metode === "TEMPO") {
+    totalTempo += pembayaranBersih;
+}
 
             return `
                 <tr>
@@ -293,8 +303,10 @@ daftarRetur.forEach(item => {
                     <td>${amanLaporan(item.pemasok || "-")}</td>
                     <td>${jumlah}</td>
                     <td>${formatRupiah(item.hargaBeli || 0)}</td>
-                    <td>${formatRupiah(total)}</td>
-                    <td>${amanLaporan(metode)}</td>
+<td>${formatRupiah(total)}</td>
+<td>${formatRupiah(potongan)}</td>
+<td>${formatRupiah(pembayaranBersih)}</td>
+<td>${amanLaporan(metode)}</td>
                 </tr>
             `;
         }).join("");
@@ -331,13 +343,21 @@ daftarRetur.forEach(item => {
                 </div>
             </div>
 
-            <h4>Total Pembelian</h4>
-            <div class="ringkasan-laba-rugi">
-                <div>
-                    <span>Total Nilai Pembelian</span>
-                    <strong>${formatRupiah(totalPembelian)}</strong>
-                </div>
-            </div>
+            <h4>Ringkasan Pembelian</h4>
+<div class="ringkasan-laba-rugi">
+    <div>
+        <span>Total Nilai Pembelian</span>
+        <strong>${formatRupiah(totalPembelian)}</strong>
+    </div>
+    <div>
+        <span>Total Potongan Pemasok</span>
+        <strong>${formatRupiah(totalPotongan)}</strong>
+    </div>
+    <div>
+        <span>Total Pembayaran Bersih</span>
+        <strong>${formatRupiah(totalPembayaranBersih)}</strong>
+    </div>
+</div>
 			
 			<h4>Ringkasan Retur Pembelian</h4>
 
@@ -367,16 +387,18 @@ daftarRetur.forEach(item => {
                             <th>Pemasok</th>
                             <th>Jumlah</th>
                             <th>Harga Beli</th>
-                            <th>Total</th>
-                            <th>Pembayaran</th>
+<th>Total Pembelian</th>
+<th>Potongan</th>
+<th>Pembayaran Bersih</th>
+<th>Metode</th>
                         </tr>
                     </thead>
                    <tbody>
     ${baris || `
         <tr>
-            <td colspan="7">
-                Tidak ada pembelian pada periode ini.
-            </td>
+            <td colspan="9">
+    Tidak ada pembelian pada periode ini.
+</td>
         </tr>
     `}
 </tbody>

@@ -772,8 +772,10 @@ function tampilkanRiwayatPembelian(daftar) {
                     <th>Pemasok</th>
                     <th>Jumlah</th>
                     <th>Harga Beli</th>
-                    <th>Total</th>
-					<th>Aksi</th>
+<th>Total Pembelian</th>
+<th>Potongan</th>
+<th>Pembayaran Bersih</th>
+<th>Aksi</th>
                 </tr>
             </thead>
             <tbody>
@@ -784,7 +786,13 @@ function tampilkanRiwayatPembelian(daftar) {
                         <td>${aman(item.pemasok || "-")}</td>
                         <td>${item.jumlah} ${aman(item.satuan)}</td>
                         <td>${formatRupiah(item.hargaBeli)}</td>
-                        <td>${formatRupiah(item.total)}</td>
+<td>${formatRupiah(item.total)}</td>
+<td>${formatRupiah(item.totalPotonganDigunakan || 0)}</td>
+<td>${formatRupiah(
+    item.nilaiPembayaranBersih !== undefined
+        ? item.nilaiPembayaranBersih
+        : item.total
+)}</td>
 						<td>
     <button type="button" class="tombol-retur-pembelian"
         data-id="${item.id}">
