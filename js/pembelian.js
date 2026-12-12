@@ -23,6 +23,38 @@ let berhentiPantauDaftarRetur = null;
 let pembacaBarcodeProduk = null;
 let kontrolScannerProduk = null;
 
+
+
+function bacaBarcodeUSBProdukBaru(event) {
+    if (event.key !== "Enter") return;
+
+    event.preventDefault();
+
+    const kolomBarcode = document.getElementById(
+        "barcodeProdukBaruPembelian"
+    );
+
+    const barcode = kolomBarcode.value.trim();
+
+    if (!barcode) return;
+
+    kolomBarcode.value = barcode;
+
+    const duplikat = daftarProdukPembelian.some(item =>
+        String(item.barcode || "").trim() === barcode
+    );
+
+    if (duplikat) {
+        alert("Barcode tersebut sudah terdaftar pada produk lain.");
+        kolomBarcode.select();
+        return;
+    }
+
+    document.getElementById("namaProdukBaruPembelian").focus();
+}
+
+
+
 export function inisialisasiPembelian() {
     const halaman = document.getElementById("pembelian");
 
@@ -60,6 +92,9 @@ export function inisialisasiPembelian() {
 
 	document.getElementById("tombolScanProdukBaru")
     .addEventListener("click", mulaiScannerProdukBaru);
+	
+	document.getElementById("barcodeProdukBaruPembelian")
+    .addEventListener("keydown", bacaBarcodeUSBProdukBaru);
 
 	document.getElementById("tombolTutupScannerProdukBaru")
     .addEventListener("click", tutupScannerProdukBaru);
@@ -285,6 +320,7 @@ function tampilkanFormProdukBaru() {
     ].forEach(id => {
         document.getElementById(id).required = true;
     });
+	document.getElementById("barcodeProdukBaruPembelian").focus();
 }
 
 function sembunyikanFormProdukBaru() {
@@ -327,9 +363,12 @@ async function mulaiScannerProdukBaru() {
                 }
 
                 if (hasil) {
-                    document.getElementById(
-                        "barcodeProdukBaruPembelian"
-                    ).value = hasil.getText();
+                    const kolomBarcode = document.getElementById(
+    "barcodeProdukBaruPembelian"
+);
+
+kolomBarcode.value = hasil.getText();
+kolomBarcode.focus();
 
                     tutupScannerProdukBaru();
                 }
@@ -631,6 +670,8 @@ async function simpanPembelian(event) {
                     pemasok,
                     tanggal,
                     jatuhTempo,
+					totalSebelumPotongan: total,
+totalPotonganDigunakan: totalPotonganDigunakan,
                             totalUtang: sisaPembelian,
         sisaUtang: sisaPembelian,
                             status: sisaPembelian <= 0 ? "LUNAS" : "BELUM LUNAS",

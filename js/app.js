@@ -10,6 +10,7 @@ import { inisialisasiRiwayat } from "./riwayat.js";
 import { inisialisasiUtang } from "./utang.js";
 import { inisialisasiKeuangan } from "./keuangan.js";
 import { inisialisasiLaporan } from "./laporan.js";
+import { inisialisasiDashboard } from "./dashboard.js";
 
 document.addEventListener("DOMContentLoaded", () => {
     console.log("Kasir AAF Store siap.");
@@ -18,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function inisialisasiAplikasi() {
-    tampilkanDashboard();
+    inisialisasiDashboard();
     tampilkanTanggal();
     inisialisasiProduk();
 	inisialisasiStok();

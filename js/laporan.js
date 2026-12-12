@@ -471,7 +471,7 @@ async function tampilkanLaporanUtang() {
         );
 
         const totalTerbayar = daftarPelunasan.reduce(
-    (total, item) => total + Number(item.jumlah || 0),
+    (total, item) => total + Number(item.jumlahPembayaran || 0),
     0
 );
 
@@ -498,7 +498,8 @@ async function tampilkanLaporanUtang() {
                     <td>${amanLaporan(item.tanggal || "-")}</td>
                     <td>${amanLaporan(item.jatuhTempo || "-")}</td>
                     <td>${formatRupiah(item.totalUtang || 0)}</td>
-                    <td>${formatRupiah(sisa)}</td>
+<td>${formatRupiah(item.totalPotonganDigunakan || 0)}</td>
+<td>${formatRupiah(sisa)}</td>
                     <td>
                         ${sisa > 0
                             ? '<span style="color:#dc2626;font-weight:bold">BELUM LUNAS</span>'
@@ -515,13 +516,13 @@ async function tampilkanLaporanUtang() {
         );
 
         const barisPelunasan = daftarPelunasan.map(item => `
-            <tr>
-                <td>${amanLaporan(item.tanggal || "-")}</td>
-                <td>${amanLaporan(item.pemasok || "-")}</td>
-                <td>${formatRupiah(item.jumlah || 0)}</td>
-                <td>${amanLaporan(item.metodePembayaran || "-")}</td>
-            </tr>
-        `).join("");
+    <tr>
+        <td>${amanLaporan(item.tanggalPembayaran || "-")}</td>
+        <td>${amanLaporan(item.pemasok || "-")}</td>
+        <td>${formatRupiah(item.jumlahPembayaran || 0)}</td>
+        <td>${amanLaporan(item.metodePembayaran || "-")}</td>
+    </tr>
+`).join("");
 
         hasil.innerHTML = `
             <div class="ringkasan-laba-rugi">
@@ -553,8 +554,9 @@ async function tampilkanLaporanUtang() {
                             <th>Tanggal Pembelian</th>
                             <th>Jatuh Tempo</th>
                             <th>Total Utang</th>
-                            <th>Sisa Utang</th>
-                            <th>Status</th>
+<th>Potongan Pemasok</th>
+<th>Sisa Utang</th>
+<th>Status</th>
                         </tr>
                     </thead>
                     <tbody>

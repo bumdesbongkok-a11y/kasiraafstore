@@ -24,6 +24,9 @@ export function inisialisasiKasir() {
 
     document.getElementById("cariProdukKasir")
         .addEventListener("input", cariProdukKasir);
+		
+		document.getElementById("cariProdukKasir")
+    .addEventListener("keydown", bacaBarcodeUSB);
 
     document.getElementById("hasilPencarianKasir")
         .addEventListener("click", pilihProdukKasir);
@@ -158,6 +161,42 @@ function pilihProdukKasir(event) {
 
     tampilkanKeranjangKasir();
 }
+
+function bacaBarcodeUSB(event) {
+    if (event.key !== "Enter") return;
+
+    const kolomCari = document.getElementById("cariProdukKasir");
+    const barcode = kolomCari.value.trim();
+
+    if (!barcode) return;
+
+    event.preventDefault();
+
+    const produk = daftarProdukKasir.find(item =>
+        String(item.barcode || "").trim() === barcode
+    );
+
+    if (!produk) {
+        alert("Barcode tidak ditemukan.");
+        kolomCari.select();
+        return;
+    }
+
+    const tombolSementara = {
+        target: {
+            closest: () => ({
+                dataset: { id: produk.id }
+            })
+        }
+    };
+
+    pilihProdukKasir(tombolSementara);
+
+    kolomCari.value = "";
+    cariProdukKasir();
+    kolomCari.focus();
+}
+
 
 function aksiKeranjangKasir(event) {
     const tombol = event.target.closest("[data-aksi]");
